@@ -75,7 +75,8 @@ public class RTPAxon {
 
     // Constructor with explicit direction
     public RTPAxon(CRServo servo, AnalogInput encoder, Direction direction) {
-        this(servo, encoder);
+        this.servo = servo;
+        this.servoEncoder = encoder;
         this.direction = direction;
         initialize();
     }
@@ -146,7 +147,7 @@ public class RTPAxon {
 
     // Set maximum allowed power
     public void setMaxPower(double maxPower) {
-        this.maxPower = maxPower;
+        this.maxPower = Math.max(0, Math.min(1, maxPower));
     }
 
     // Get maximum allowed power
