@@ -90,7 +90,7 @@ public class TeleOperation extends LinearOpMode {
                 pollenShooter.hoodUp();
             }
             //TURRET
-            pollenShooter.setTurretPower(gamepad2.left_stick_x);
+            pollenShooter.setTurretPosition(gamepad2.left_stick_x);
 
             //RUMBLE (trigger on transition to ready state)
             boolean justBecameReady = PSisReady && !PSwasReady;

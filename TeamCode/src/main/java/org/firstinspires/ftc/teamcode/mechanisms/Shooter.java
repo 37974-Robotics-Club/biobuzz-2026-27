@@ -9,14 +9,14 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Shooter {
     private DcMotorEx flywheel;
     private Servo hood;
-    private CRServo turret;
+    private Servo turret;
     private AnalogInput turretFeedback;
 
     private static final double HOOD_INCREMENT = 0.05;
     private static final long HOOD_INTERVAL_MS = 75;
 
-    private static final double TURRET_MAX_VOLTAGE = 3.3;
-    private static final double TURRET_MIN_VOLTAGE = 0.0;
+    private static final double TURRET_LEFT_LIMIT = -1;
+    private static final double TURRET_RIGHT_LIMIT = 1;
 
     public enum FlywheelState {
         IDLE, SPINNING, READY, REVERSE
@@ -25,6 +25,7 @@ public class Shooter {
     private FlywheelState state = FlywheelState.IDLE;
 
     private double targetHoodPosition = 0;
+    private double targetTurretPosition = 0;
 
     private double targetVelocity = 0;
     public static double kP = 20.0;
@@ -34,11 +35,11 @@ public class Shooter {
 
     private long hoodElapsedTime;
 
-    public Shooter(DcMotorEx flywheel, Servo hood, CRServo turret, AnalogInput turretFeedback) {
+    public Shooter(DcMotorEx flywheel, Servo hood, Servo turret, AnalogInput turretFeedback) {
         this(flywheel, hood, turret, turretFeedback, kP, kI, kD, kF);
     }
 
-    public Shooter(DcMotorEx flywheel, Servo hood, CRServo turret, AnalogInput turretFeedback,
+    public Shooter(DcMotorEx flywheel, Servo hood, Servo turret, AnalogInput turretFeedback,
                    double kP, double kI, double kD, double kF) {
         this.flywheel = flywheel;
         this.hood = hood;
@@ -122,24 +123,10 @@ public class Shooter {
         }
     }
 
-    public void setTurretPower(double turretPower) {
-        if (turret == null) {
-            return;
-        }
+    public void setTurretPosition(double position) {
+        targetTurretPosition = Math.max(TURRET_LEFT_LIMIT, Math.min(TURRET_RIGHT_LIMIT, position));
+        turret.setPosition(targetTurretPosition);
 
-        if (turretFeedback != null) {
-            double currentVoltage = turretFeedback.getVoltage();
-            if (currentVoltage <= TURRET_MIN_VOLTAGE && turretPower < 0) {
-                turret.setPower(0.0);
-                return;
-            }
-            if (currentVoltage >= TURRET_MAX_VOLTAGE && turretPower > 0) {
-                turret.setPower(0.0);
-                return;
-            }
-        }
-
-        turret.setPower(turretPower);
     }
 
     public double getTurretVoltage() {
