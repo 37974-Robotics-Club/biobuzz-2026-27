@@ -145,10 +145,14 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("Limelight is blind", null);
             }
 
+
             //TURRET
             if (gamepad2.dpad_up) {
                 pollenShooter.turretPower(turretAdjustment);
+            } else {
+                pollenShooter.turretPower(0);
             }
+            telemetry.addData("Voltage",pollenShooter.getVoltage());
 
             //RUMBLE (trigger on transition to ready state)
             boolean justBecameReady = PSisReady && !PSwasReady;

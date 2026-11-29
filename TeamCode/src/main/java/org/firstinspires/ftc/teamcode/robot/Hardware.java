@@ -24,12 +24,12 @@ public class Hardware {
   
     public DcMotorEx pollenFlywheel;
     public Servo pollenHood;
-    public Servo pollenTurret;
+    public CRServo pollenTurret;
     public AnalogInput pollenTurretFeedback;
 
     public DcMotorEx nectarFlywheel;
     public Servo nectarHood;
-    public Servo nectarTurret;
+    public CRServo nectarTurret;
     public AnalogInput nectarTurretFeedback;
   
     public DcMotorEx pusher;
@@ -48,12 +48,12 @@ public class Hardware {
 
         pollenFlywheel = hardwareMap.get(DcMotorEx.class, "pollenFlywheel");
         pollenHood = hardwareMap.get(Servo.class, "pollenHood");
-        pollenTurret = hardwareMap.get(Servo.class, "pollenTurret");
+        pollenTurret = hardwareMap.get(CRServo.class, "pollenTurret");
         pollenTurretFeedback = hardwareMap.get(AnalogInput.class, "pollenTurretFeedback");
 
         nectarFlywheel = hardwareMap.get(DcMotorEx.class, "nectarFlywheel");
         nectarHood = hardwareMap.get(Servo.class, "nectarHood");
-        nectarTurret = hardwareMap.get(Servo.class, "nectarTurret");
+        nectarTurret = hardwareMap.get(CRServo.class, "nectarTurret");
         nectarTurretFeedback = hardwareMap.get(AnalogInput.class, "nectarTurretFeedback");
 
         pusher = hardwareMap.get(DcMotorEx.class, "pusher");
@@ -66,8 +66,8 @@ public class Hardware {
         frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
         backRight.setDirection(DcMotorSimple.Direction.REVERSE);
         pollenFlywheel.setDirection(DcMotorSimple.Direction.FORWARD);
-        pollenTurret.setDirection(Servo.Direction.FORWARD);
-        nectarTurret.setDirection(Servo.Direction.FORWARD);
+        pollenTurret.setDirection(CRServo.Direction.FORWARD);
+        nectarTurret.setDirection(CRServo.Direction.FORWARD);
         pusher.setDirection(DcMotorSimple.Direction.FORWARD);
         intake.setDirection(DcMotorSimple.Direction.FORWARD);
 

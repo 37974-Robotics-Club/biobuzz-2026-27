@@ -130,6 +130,10 @@ public class Shooter {
     public void turretPower(double power) {
         turret.setPower(power);
     }
+
+    public double getVoltage() {
+        return turretFeedback.getVoltage();
+    }
 //    public void setTurretPosition(double position) {
 //        targetTurretPosition = Math.max(TURRET_LEFT_LIMIT, Math.min(TURRET_RIGHT_LIMIT, position));
 //        turret.setPosition(targetTurretPosition);
