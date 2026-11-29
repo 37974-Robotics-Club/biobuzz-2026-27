@@ -15,7 +15,10 @@ public class Shooter {
     private static final double HOOD_INCREMENT = 0.05;
     private static final long HOOD_INTERVAL_MS = 75;
 
-    private static final double TURRET_LEFT_LIMIT = -1;
+    private static final double TURRET_INCREMENT = 0.05;
+    private static final long TURRET_INTERVAL_MS = 75;
+
+    private static final double TURRET_LEFT_LIMIT = 0;
     private static final double TURRET_RIGHT_LIMIT = 1;
 
     public enum FlywheelState {
@@ -34,6 +37,7 @@ public class Shooter {
     public static double kF = 11.8;
 
     private long hoodElapsedTime;
+    private long turretElapsedTime;
 
     public Shooter(DcMotorEx flywheel, Servo hood, Servo turret, AnalogInput turretFeedback) {
         this(flywheel, hood, turret, turretFeedback, kP, kI, kD, kF);
@@ -129,12 +133,34 @@ public class Shooter {
 
     }
 
+    public void turretRight() {
+        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
+            setTurretPosition(targetTurretPosition + TURRET_INCREMENT);
+            turretElapsedTime = System.currentTimeMillis();
+        }
+    }
+
+    public void turretLeft() {
+        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
+            setTurretPosition(targetTurretPosition - TURRET_INCREMENT);
+            turretElapsedTime = System.currentTimeMillis();
+        }
+    }
+
+    public double getTurretTargetPosition() {
+        return turret.getPosition();
+    }
+
+
+/*
     public double getTurretVoltage() {
         if (turretFeedback != null) {
             return turretFeedback.getVoltage();
         }
         return 0.0;
     }
+
+ */
 
     public double getHoodPosition() {
         return hood.getPosition();

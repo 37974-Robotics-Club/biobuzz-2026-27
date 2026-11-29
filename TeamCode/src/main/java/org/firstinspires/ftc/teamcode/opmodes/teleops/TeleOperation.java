@@ -21,15 +21,11 @@ public class TeleOperation extends LinearOpMode {
 
         boolean PSwasReady = false;
 
-        intake.setState(Intake.IntakeState.UP);
-
         waitForStart();
 
         while (opModeIsActive()) {
 
             double shooterRPM = Math.abs(pollenShooter.getCurrentVelocity()) * 60 / 28;
-
-            intake.setState(Intake.IntakeState.DOWN_IDLE);
 
             //DRIVETRAIN
             double slowModeMultiplier;
@@ -90,7 +86,11 @@ public class TeleOperation extends LinearOpMode {
                 pollenShooter.hoodUp();
             }
             //TURRET
-            pollenShooter.setTurretPosition(gamepad2.left_stick_x);
+            if (gamepad2.left_stick_x > 0) {
+                pollenShooter.turretRight();
+            } else if (gamepad2.left_stick_x < 0) {
+                pollenShooter.turretLeft();
+            }
 
             //RUMBLE (trigger on transition to ready state)
             boolean justBecameReady = PSisReady && !PSwasReady;

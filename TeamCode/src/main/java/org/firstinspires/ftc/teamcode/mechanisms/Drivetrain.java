@@ -9,9 +9,9 @@ import org.firstinspires.ftc.teamcode.robot.controllers.SlewRateLimiter;
 
 public class Drivetrain {
 
-    private final SlewRateLimiter driveLimiter = new SlewRateLimiter(10.0);
-    private final SlewRateLimiter strafeLimiter = new SlewRateLimiter(10.0);
-    private final SlewRateLimiter turnLimiter = new SlewRateLimiter(10.0);
+    private final SlewRateLimiter driveLimiter = new SlewRateLimiter(20.0);
+    private final SlewRateLimiter strafeLimiter = new SlewRateLimiter(20.0);
+    private final SlewRateLimiter turnLimiter = new SlewRateLimiter(20.0);
 
     private final DcMotorEx frontLeft;
     private final DcMotorEx frontRight;
