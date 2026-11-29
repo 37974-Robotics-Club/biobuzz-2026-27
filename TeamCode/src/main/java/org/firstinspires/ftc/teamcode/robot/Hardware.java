@@ -62,9 +62,9 @@ public class Hardware {
 
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
-        backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeft.setDirection(DcMotorSimple.Direction.FORWARD);
         frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
-        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
         pollenFlywheel.setDirection(DcMotorSimple.Direction.FORWARD);
         pollenTurret.setDirection(Servo.Direction.FORWARD);
         nectarTurret.setDirection(Servo.Direction.FORWARD);

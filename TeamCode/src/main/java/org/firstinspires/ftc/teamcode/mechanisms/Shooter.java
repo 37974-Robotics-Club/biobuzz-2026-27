@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Shooter {
     private DcMotorEx flywheel;
     private Servo hood;
-    private Servo turret;
+    private CRServo turret;
     private AnalogInput turretFeedback;
 
     private static final double HOOD_INCREMENT = 0.05;
@@ -39,11 +39,11 @@ public class Shooter {
     private long hoodElapsedTime;
     private long turretElapsedTime;
 
-    public Shooter(DcMotorEx flywheel, Servo hood, Servo turret, AnalogInput turretFeedback) {
+    public Shooter(DcMotorEx flywheel, Servo hood, CRServo turret, AnalogInput turretFeedback) {
         this(flywheel, hood, turret, turretFeedback, kP, kI, kD, kF);
     }
 
-    public Shooter(DcMotorEx flywheel, Servo hood, Servo turret, AnalogInput turretFeedback,
+    public Shooter(DcMotorEx flywheel, Servo hood, CRServo turret, AnalogInput turretFeedback,
                    double kP, double kI, double kD, double kF) {
         this.flywheel = flywheel;
         this.hood = hood;
@@ -127,29 +127,34 @@ public class Shooter {
         }
     }
 
-    public void setTurretPosition(double position) {
-        targetTurretPosition = Math.max(TURRET_LEFT_LIMIT, Math.min(TURRET_RIGHT_LIMIT, position));
-        turret.setPosition(targetTurretPosition);
-
+    public void turretPower(double power) {
+        turret.setPower(power);
     }
+//    public void setTurretPosition(double position) {
+//        targetTurretPosition = Math.max(TURRET_LEFT_LIMIT, Math.min(TURRET_RIGHT_LIMIT, position));
+//        turret.setPosition(targetTurretPosition);
+//
+//    }
 
-    public void turretRight() {
-        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
-            setTurretPosition(targetTurretPosition + TURRET_INCREMENT);
-            turretElapsedTime = System.currentTimeMillis();
-        }
-    }
+//    public void turretRight() {
+//        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
+//            setTurretPosition(targetTurretPosition + TURRET_INCREMENT);
+//            turretElapsedTime = System.currentTimeMillis();
+//        }
+//    }
+//
+//    public void turretLeft() {
+//        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
+//            setTurretPosition(targetTurretPosition - TURRET_INCREMENT);
+//            turretElapsedTime = System.currentTimeMillis();
+//        }
+//    }
 
-    public void turretLeft() {
-        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
-            setTurretPosition(targetTurretPosition - TURRET_INCREMENT);
-            turretElapsedTime = System.currentTimeMillis();
-        }
-    }
 
-    public double getTurretTargetPosition() {
-        return turret.getPosition();
-    }
+
+//    public double getTurretTargetPosition() {
+//        return turret.getPosition();
+//    }
 
 
 /*

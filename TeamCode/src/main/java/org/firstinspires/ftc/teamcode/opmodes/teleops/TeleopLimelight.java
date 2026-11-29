@@ -1,15 +1,23 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleops;
 
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
+import com.qualcomm.robotcore.hardware.IMU;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @TeleOp
-public class TeleOperation extends LinearOpMode {
+public class TeleopLimelight extends LinearOpMode {
+
+    private Limelight3A limelight;
+    private IMU imu;
 
     @Override
     public void runOpMode() {
@@ -21,7 +29,17 @@ public class TeleOperation extends LinearOpMode {
 
         boolean PSwasReady = false;
 
+        //this should go somewhere else
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.pipelineSwitch(0); // should be set to apriltags
+        imu = hardwareMap.get(IMU.class, "imu");
+        RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP,
+                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
+        imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
+
         waitForStart();
+
+        limelight.start();
 
         while (opModeIsActive()) {
 
@@ -85,11 +103,51 @@ public class TeleOperation extends LinearOpMode {
             } else if (-gamepad2.left_stick_y > 0.2) {
                 pollenShooter.hoodUp();
             }
+
+            //LIMELIGHT
+            YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
+            limelight.updateRobotOrientation(orientation.getYaw());
+            LLResult  llresult = limelight.getLatestResult();
+            double turretAdjustment = 0;
+            if (llresult != null && llresult.isValid()){
+                telemetry.addData("Limelight is online", null);
+                Pose3D botpose = llresult.getBotpose(); //add MT2 for better accuracy but requires more setup
+                double ta = llresult.getTa();
+                double cm = -1;
+                if (ta > 0) {
+                    cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
+                }
+                double tx = llresult.getTx();
+                telemetry.addData("tx", llresult.getTx());
+                telemetry.addData("ty", llresult.getTy());
+                telemetry.addData("ta", llresult.getTa());
+                telemetry.addData("cm", cm);
+
+                if (tx < 1) {
+                    if (tx < -20) {
+                        turretAdjustment = -0.5;
+                    } else if (tx < -10){
+                        turretAdjustment = -0.3;
+                    } else {
+                        turretAdjustment = -0.1;
+                    }
+                } else if (tx > 1) {
+                    if (tx > 20) {
+                        turretAdjustment = 0.5;
+                    } else if (tx > 10){
+                        turretAdjustment = 0.3;
+                    } else {
+                        turretAdjustment = 0.1;
+                    }
+                }
+            }
+            else{
+                telemetry.addData("Limelight is blind", null);
+            }
+
             //TURRET
-            if (gamepad2.left_stick_x > 0) {
-                pollenShooter.turretRight();
-            } else if (gamepad2.left_stick_x < 0) {
-                pollenShooter.turretLeft();
+            if (gamepad2.dpad_up) {
+                pollenShooter.turretPower(turretAdjustment);
             }
 
             //RUMBLE (trigger on transition to ready state)
