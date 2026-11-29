@@ -1,16 +1,14 @@
-package org.firstinspires.ftc.teamcode.opmodes.teleops.tests;
+package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Intake;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 
 @TeleOp(group = "tests")
-public class intaketest extends LinearOpMode {
+public class IntakeTest extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
