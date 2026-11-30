@@ -37,6 +37,7 @@ public class Hardware {
     public Servo intakeDrop;
   
     public IMU imu;
+    public Limelight3A limelight;
 
   
     public void init(HardwareMap hardwareMap) {
@@ -100,6 +101,8 @@ public class Hardware {
                 )
         );
         imu.initialize(parameters);
+
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
 
     }
 }
