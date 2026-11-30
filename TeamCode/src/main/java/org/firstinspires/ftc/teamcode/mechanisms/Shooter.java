@@ -16,7 +16,7 @@ public class Shooter {
     private static final long HOOD_INTERVAL_MS = 75;
 
     private static final double TURRET_INCREMENT = 0.05;
-    private static final long TURRET_INTERVAL_MS = 75;
+    private static final long TURRET_INTERVAL_MS = 10;
 
     private static final double TURRET_LEFT_LIMIT = 0;
     private static final double TURRET_RIGHT_LIMIT = 1;
