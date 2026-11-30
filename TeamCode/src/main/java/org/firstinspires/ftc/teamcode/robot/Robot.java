@@ -15,7 +15,7 @@ public class Robot {
     public final Hardware hardware;
     public final Drivetrain drivetrain;
     public final Shooter pollenShooter;
-    public final Shooter nectarShooter;
+    //public final Shooter nectarShooter;
     public final Pusher pusher;
     public final Intake intake;
 
@@ -43,12 +43,12 @@ public class Robot {
                 hardware.pollenTurretFeedback
         );
 
-        nectarShooter = new Shooter(
-                hardware.nectarFlywheel,
-                hardware.nectarHood,
-                hardware.nectarTurret,
-                hardware.nectarTurretFeedback
-        );
+//        nectarShooter = new Shooter(
+//                hardware.nectarFlywheel,
+//                hardware.nectarHood,
+//                hardware.nectarTurret,
+//                hardware.nectarTurretFeedback
+//        );
 
     }
 }
