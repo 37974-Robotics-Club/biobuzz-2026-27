@@ -35,6 +35,7 @@ public class Hardware {
     public DcMotorEx pusher;
     public DcMotorEx intake;
     public Servo intakeDrop;
+    public Servo stinger;
   
     public IMU imu;
   
@@ -58,6 +59,7 @@ public class Hardware {
         pusher = hardwareMap.get(DcMotorEx.class, "pusher");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         intakeDrop = hardwareMap.get(Servo.class, "intakeDrop");
+        stinger = hardwareMap.get(Servo.class, "stinger");
 
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
