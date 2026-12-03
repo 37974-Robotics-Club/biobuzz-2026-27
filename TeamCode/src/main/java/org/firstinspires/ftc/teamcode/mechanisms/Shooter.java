@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.robot.Config;
+
 public class Shooter {
     private DcMotorEx flywheel;
     private Servo hood;
@@ -21,11 +23,8 @@ public class Shooter {
     private static final double TURRET_LEFT_LIMIT = 0;
     private static final double TURRET_RIGHT_LIMIT = 1;
 
-    public enum FlywheelState {
-        IDLE, SPINNING, READY, REVERSE
-    }
-
-    private FlywheelState state = FlywheelState.IDLE;
+    private long hoodElapsedTime;
+    private long turretElapsedTime;
 
     private double targetHoodPosition = 0;
     private double targetTurretPosition = 0;
@@ -36,8 +35,11 @@ public class Shooter {
     public static double kD = 0.0;
     public static double kF = 11.8;
 
-    private long hoodElapsedTime;
-    private long turretElapsedTime;
+
+    public enum FlywheelState {
+        IDLE, SPINNING, READY, REVERSE
+    }
+    private FlywheelState state = FlywheelState.IDLE;
 
     public Shooter(DcMotorEx flywheel, Servo hood, CRServo turret, AnalogInput turretFeedback) {
         this(flywheel, hood, turret, turretFeedback, kP, kI, kD, kF);
@@ -127,6 +129,10 @@ public class Shooter {
         }
     }
 
+    public double getHoodPosition() {
+        return hood.getPosition();
+    }
+
     public void turretPower(double power) {
         turret.setPower(power);
     }
@@ -134,6 +140,15 @@ public class Shooter {
     public double getVoltage() {
         return turretFeedback.getVoltage();
     }
+
+    public double getFlywheelRPM() {
+        if (flywheel == null) {
+            return 0.0;
+        }
+        return Math.abs(getCurrentVelocity()) * 60 / Config.FLYWHEEL_TPR;
+    }
+
+
 //    public void setTurretPosition(double position) {
 //        targetTurretPosition = Math.max(TURRET_LEFT_LIMIT, Math.min(TURRET_RIGHT_LIMIT, position));
 //        turret.setPosition(targetTurretPosition);
@@ -171,7 +186,4 @@ public class Shooter {
 
  */
 
-    public double getHoodPosition() {
-        return hood.getPosition();
-    }
 }

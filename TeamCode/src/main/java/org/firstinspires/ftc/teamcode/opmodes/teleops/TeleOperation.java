@@ -11,6 +11,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 @TeleOp
 public class TeleOperation extends LinearOpMode {
 
+    boolean PSWasReady = false;
+
     @Override
     public void runOpMode() {
         Robot robot = new Robot(hardwareMap);
@@ -19,13 +21,10 @@ public class TeleOperation extends LinearOpMode {
         Pusher pusher = robot.pusher;
         Shooter pollenShooter = robot.pollenShooter;
 
-        boolean PSwasReady = false;
 
         waitForStart();
 
         while (opModeIsActive()) {
-
-            double shooterRPM = Math.abs(pollenShooter.getCurrentVelocity()) * 60 / 28;
 
             //DRIVETRAIN
             double slowModeMultiplier;
@@ -85,6 +84,7 @@ public class TeleOperation extends LinearOpMode {
             } else if (-gamepad2.left_stick_y > 0.2) {
                 pollenShooter.hoodUp();
             }
+
             //TURRET
 //            if (gamepad2.left_stick_x > 0.2) {
 //                pollenShooter.turretRight();
@@ -92,8 +92,12 @@ public class TeleOperation extends LinearOpMode {
 //                pollenShooter.turretLeft();
 //            }
 
-            //RUMBLE (trigger on transition to ready state)
-            if (pollenShooter.isReady()) gamepad2.rumble(100);
+            //RUMBLE
+            if (PSisReady && !PSWasReady) {
+                gamepad2.rumbleBlips(2);
+            }
+            PSWasReady = PSisReady;
+
 
             intake.update();
 
@@ -104,7 +108,7 @@ public class TeleOperation extends LinearOpMode {
             telemetry.addLine();
             telemetry.addData("Hood Position", pollenShooter.getHoodPosition());
             telemetry.addData("Vel", pollenShooter.getCurrentVelocity());
-            telemetry.addData("RPM", shooterRPM);
+            telemetry.addData("RPM", pollenShooter.getFlywheelRPM());
             telemetry.addLine();
             telemetry.addData("PSisReady", PSisReady);
             telemetry.addLine();

@@ -7,5 +7,6 @@ public class Config {
      */
     public static double STRAFE_COMPENSATION = 1.1;
 
+    public static double FLYWHEEL_TPR = 28;
 
 }
