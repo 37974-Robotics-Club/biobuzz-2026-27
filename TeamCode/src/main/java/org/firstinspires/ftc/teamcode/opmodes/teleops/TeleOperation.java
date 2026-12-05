@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleops;
 
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -12,6 +14,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 public class TeleOperation extends LinearOpMode {
 
     boolean PSWasReady = false;
+    private TelemetryManager panelsTelemetry;
+
 
     @Override
     public void runOpMode() {
@@ -21,6 +25,21 @@ public class TeleOperation extends LinearOpMode {
         Pusher pusher = robot.pusher;
         Shooter pollenShooter = robot.pollenShooter;
 
+        panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+
+        telemetry.addData("Drive, Strafe", "P1 left stick");
+        telemetry.addData("Turn", "P1 right stick x");
+        telemetry.addData("Robot-centric drive", "P1 d-pads");
+        telemetry.addData("Slow mode", "P1 left bumper");
+        telemetry.addLine();
+        telemetry.addData("Intake", "P1 right bumper, P2 right trigger");
+        telemetry.addData("Outtake", "P1 left bumper, P2 left trigger");
+        telemetry.addData("Run shooter", "P2 Cross");
+        telemetry.addData("Pusher Up", "P2 triangle + shooter at target speed");
+        telemetry.addData("Pusher Down", "P2 circle");
+        telemetry.addData("Turret (in theory)", "P2 left stick x");
+        telemetry.addData("Hood", "P2 left stick y");
+        telemetry.update();
 
         waitForStart();
 
@@ -101,25 +120,11 @@ public class TeleOperation extends LinearOpMode {
 
             intake.update();
 
-            telemetry.addData("Drive, Strafe", "P1 left stick");
-            telemetry.addData("Turn", "P1 right stick x");
-            telemetry.addData("Robot-centric drive", "P1 d-pads");
-            telemetry.addData("Slow mode", "P1 left bumper");
-            telemetry.addLine();
-            telemetry.addData("Hood Position", pollenShooter.getHoodPosition());
-            telemetry.addData("Vel", pollenShooter.getCurrentVelocity());
-            telemetry.addData("RPM", pollenShooter.getFlywheelRPM());
-            telemetry.addLine();
-            telemetry.addData("PSisReady", PSisReady);
-            telemetry.addLine();
-            telemetry.addData("Intake", "P1 right bumper, P2 right trigger");
-            telemetry.addData("Outtake", "P1 left bumper, P2 left trigger");
-            telemetry.addData("Run shooter", "P2 Cross");
-            telemetry.addData("Pusher Up", "P2 triangle + shooter at target speed");
-            telemetry.addData("Pusher Down", "P2 circle");
-            telemetry.addData("Turret (in theory)", "P2 left stick x");
-            telemetry.addData("Hood", "P2 left stick y");
-            telemetry.update();
+            panelsTelemetry.addData("Hood Position", pollenShooter.getHoodPosition());
+            panelsTelemetry.addData("Vel", pollenShooter.getCurrentVelocity());
+            panelsTelemetry.addData("RPM", pollenShooter.getFlywheelRPM());
+            panelsTelemetry.update(telemetry);
+
         }
     }
 }
