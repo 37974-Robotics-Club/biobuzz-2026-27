@@ -4,21 +4,19 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.robot.Config;
+
 //state machines are life.
 public class Intake {
 
-    private DcMotorEx intakeMotor;
-    private Servo intakeDrop;
-    private Servo stinger;
+    private final DcMotorEx intakeMotor;
+    private final Servo stinger;
 
     public double intakeTargetPower = 0;
 
 
     public double intakeDownPosition = 0.5;
     public double intakeUpPosition = 0;
-
-    public double stingerDownPosition = 1;
-    public double stingerUpPosition = 0.5;
 
 
     public enum IntakeState {
@@ -34,7 +32,7 @@ public class Intake {
         this.stinger = stinger;
         this.intakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         currentState = IntakeState.IDLE;
-        stinger.setPosition(stingerUpPosition);
+        stinger.setPosition(Config.stingerUpPosition);
     }
 
     public void setState (IntakeState state) {
@@ -56,13 +54,10 @@ public class Intake {
         }
     }
 
-    public void setManualIntakePower(double intakeManualPowerUseConfig) {
-        intakeMotor.setPower(intakeManualPowerUseConfig);
+    public void setManualIntakePower(double intakeManualPower) {
+        intakeMotor.setPower(intakeManualPower);
     }
 
-    public void setStingerPosition(double targetStingerPosition) {
-        stinger.setPosition(targetStingerPosition);
-    }
 
     public void update() {
         if (currentState == IntakeState.IDLE) {
@@ -73,8 +68,12 @@ public class Intake {
         intakeMotor.setPower(intakeTargetPower);
     }
 
-
     public IntakeState getState() {
         return currentState;
+    }
+
+    //STINGER
+    public void setStingerPosition(double targetStingerPositionUseConfig) {
+        stinger.setPosition(targetStingerPositionUseConfig);
     }
 }

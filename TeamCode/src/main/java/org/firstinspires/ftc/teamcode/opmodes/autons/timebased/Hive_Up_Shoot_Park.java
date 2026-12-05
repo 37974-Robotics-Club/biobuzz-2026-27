@@ -31,8 +31,8 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
         }
 
         intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerDownPosition);
-        sleep(500);
+        intake.setStingerPosition(Config.stingerIntakeDrop);
+        sleep(400);
         intake.setStingerPosition(Config.stingerUpPosition);
         pollenShooter.setHoodPosition(0.78);
         pollenShooter.setTargetVelocity(2480);
