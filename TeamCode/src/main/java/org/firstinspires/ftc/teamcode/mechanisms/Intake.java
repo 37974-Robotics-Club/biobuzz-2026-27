@@ -15,10 +15,6 @@ public class Intake {
     public double intakeTargetPower = 0;
 
 
-    public double intakeDownPosition = 0.5;
-    public double intakeUpPosition = 0;
-
-
     public enum IntakeState {
         IDLE,
         INTAKE,

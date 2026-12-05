@@ -8,22 +8,27 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.robot.Config;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @TeleOp
 public class TeleOperation extends LinearOpMode {
 
-    boolean PSWasReady = false;
+    boolean stingerActive = false;
     private TelemetryManager panelsTelemetry;
 
 
     @Override
     public void runOpMode() {
+
         Robot robot = new Robot(hardwareMap);
 
         Intake intake = robot.intake;
         Pusher pusher = robot.pusher;
         Shooter pollenShooter = robot.pollenShooter;
+
+        boolean wasShooterReady = false;
+        boolean isShooterReady = pollenShooter.isReady();
 
         panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -80,6 +85,16 @@ public class TeleOperation extends LinearOpMode {
                 intake.setState(Intake.IntakeState.IDLE);
             }
 
+            //STINGER
+            if (gamepad2.dpadRightWasPressed()) {
+                stingerActive = !stingerActive;
+            }
+            if (stingerActive) {
+                intake.setStingerPosition(Config.stingerDownPosition);
+            } else {
+                intake.setStingerPosition(Config.stingerUpPosition);
+            }
+
             //SHOOTER
             if (gamepad2.cross) {
                 pollenShooter.setTargetVelocity(2600);
@@ -112,10 +127,11 @@ public class TeleOperation extends LinearOpMode {
 //            }
 
             //RUMBLE
-            if (PSisReady && !PSWasReady) {
+            boolean shooterJustBecameReady = isShooterReady && !wasShooterReady;
+            if (shooterJustBecameReady) {
                 gamepad2.rumbleBlips(2);
             }
-            PSWasReady = PSisReady;
+            wasShooterReady = isShooterReady;
 
 
             intake.update();
