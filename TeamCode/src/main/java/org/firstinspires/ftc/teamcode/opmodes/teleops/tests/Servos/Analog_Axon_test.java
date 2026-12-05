@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 
-@TeleOp
+@TeleOp(group = "tests")
 public class Analog_Axon_test extends LinearOpMode {
 
     @Override

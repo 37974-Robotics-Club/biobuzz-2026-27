@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 
 import org.firstinspires.ftc.teamcode.robot.controllers.RTPAxon;
 
-@TeleOp
+@TeleOp(group = "tests")
 public class RTPAxon_test extends OpMode {
     private RTPAxon axon;
     private boolean lastAState = false;

@@ -12,7 +12,9 @@ public class IntakeTest extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
-        Intake intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"), hardwareMap.get(Servo.class, "intakeDrop"));
+        Intake intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"),
+                hardwareMap.get(Servo.class, "intakeDrop"),
+                hardwareMap.get(Servo.class, "stinger"));
 
         waitForStart();
 
