@@ -29,7 +29,7 @@ public class TeleopLimelight extends LinearOpMode {
 
         boolean PSwasReady = false;
         boolean autoaim_allowed = true;
-        int autoaim_aggression = 45; //higher numbers are less aggressive
+        int autoaim_aggression = 50; //higher numbers are less aggressive
 
         //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -140,15 +140,9 @@ public class TeleopLimelight extends LinearOpMode {
 
             if (gamepad2.right_stick_x > 0.2 || gamepad2.right_stick_x < -0.2){
                 //player 2 is influencing the turret
-                tx += gamepad2.right_stick_x * 5;
-                if (tx < 1) {
-                    turretAdjustment = tx / autoaim_aggression;
-                } else if (tx > 1) {
-                    turretAdjustment = tx / autoaim_aggression;
-                }
-                pollenShooter.turretPower(turretAdjustment);
+                pollenShooter.turretPower(gamepad2.right_stick_x / 3);
             } else {
-                //full autoaim
+                //full autoaim, if autoaim is off tx will just be 0
                 if (tx < 1) {
                     turretAdjustment = tx / autoaim_aggression;
                 } else if (tx > 1) {
