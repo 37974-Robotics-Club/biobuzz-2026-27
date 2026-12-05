@@ -124,21 +124,9 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("cm", cm);
 
                 if (tx < 1) {
-                    if (tx < -20) {
-                        turretAdjustment = -0.5;
-                    } else if (tx < -10){
-                        turretAdjustment = -0.3;
-                    } else {
-                        turretAdjustment = -0.1;
-                    }
+                    turretAdjustment = tx / 40;
                 } else if (tx > 1) {
-                    if (tx > 20) {
-                        turretAdjustment = 0.5;
-                    } else if (tx > 10){
-                        turretAdjustment = 0.3;
-                    } else {
-                        turretAdjustment = 0.1;
-                    }
+                    turretAdjustment = tx / 40;
                 }
             }
             else{
