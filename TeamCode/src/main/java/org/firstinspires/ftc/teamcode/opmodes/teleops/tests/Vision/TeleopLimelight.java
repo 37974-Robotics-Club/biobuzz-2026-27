@@ -31,7 +31,7 @@ public class TeleopLimelight extends LinearOpMode {
 
         //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.pipelineSwitch(0); // should be set to apriltags
+        limelight.pipelineSwitch(0); // red alliance
         imu = hardwareMap.get(IMU.class, "imu");
         RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP,
                 RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
@@ -124,9 +124,9 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("cm", cm);
 
                 if (tx < 1) {
-                    turretAdjustment = tx / 40;
+                    turretAdjustment = tx / 35;
                 } else if (tx > 1) {
-                    turretAdjustment = tx / 40;
+                    turretAdjustment = tx / 35;
                 }
             }
             else{
