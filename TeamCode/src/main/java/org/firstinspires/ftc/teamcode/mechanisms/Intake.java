@@ -17,27 +17,23 @@ public class Intake {
     public double intakeDownPosition = 0.5;
     public double intakeUpPosition = 0;
 
-    public double stingerDownPosition = 0.5;
-    public double stingerUpPosition = 0;
+    public double stingerDownPosition = 1;
+    public double stingerUpPosition = 0.5;
 
 
     public enum IntakeState {
-        UP,
-        DOWN_IDLE,
+        IDLE,
         INTAKE,
-        OUTTAKE,
-        FLOWER_INTAKE
+        OUTTAKE
     }
 
-    private IntakeState currentState = IntakeState.UP;
+    private IntakeState currentState = IntakeState.IDLE;
 
-    public Intake(DcMotorEx intake, Servo intakeDrop, Servo stinger) {
+    public Intake(DcMotorEx intake, Servo stinger) {
         this.intakeMotor = intake;
-        this.intakeDrop = intakeDrop;
         this.stinger = stinger;
         this.intakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        currentState = IntakeState.UP;
-        intakeDrop.setPosition(intakeUpPosition);
+        currentState = IntakeState.IDLE;
         stinger.setPosition(stingerUpPosition);
     }
 
@@ -45,53 +41,31 @@ public class Intake {
         if (currentState == state) return;
         currentState = state;
         switch (currentState) {
-            case UP:
+            case IDLE:
                 intakeTargetPower = 0;
-                intakeDrop.setPosition(intakeUpPosition);
-                stinger.setPosition(stingerUpPosition);
-                break;
-
-            case DOWN_IDLE:
-                intakeDrop.setPosition(intakeDownPosition);
-                stinger.setPosition(stingerUpPosition);
-                if (intakeDrop.getPosition() == intakeDownPosition) {
-                    intakeTargetPower = 0;
-                }
                 break;
 
             case INTAKE:
-                intakeDrop.setPosition(intakeDownPosition);
-                stinger.setPosition(stingerUpPosition);
-                if (intakeDrop.getPosition() == intakeDownPosition) {
-                    intakeTargetPower = 0.8;
-                }
+                intakeTargetPower = 0.8;
                 break;
 
             case OUTTAKE:
-                intakeDrop.setPosition(intakeDownPosition);
-                stinger.setPosition(stingerUpPosition);
-                if (intakeDrop.getPosition() == intakeDownPosition) {
-                    intakeTargetPower = -0.8;
-                }
+                intakeTargetPower = -0.8;
                 break;
 
-            case FLOWER_INTAKE:
-                intakeDrop.setPosition(intakeDownPosition);
-                stinger.setPosition(stingerDownPosition);
-                if (intakeDrop.getPosition() == intakeDownPosition &&
-                    stinger.getPosition() == stingerDownPosition) {
-                    intakeTargetPower = 0.8;
-                }
-                break;
         }
     }
 
-    public void setManualIntakePower(double intakeManualPower) {
-        intakeMotor.setPower(intakeManualPower);
+    public void setManualIntakePower(double intakeManualPowerUseConfig) {
+        intakeMotor.setPower(intakeManualPowerUseConfig);
+    }
+
+    public void setStingerPosition(double targetStingerPosition) {
+        stinger.setPosition(targetStingerPosition);
     }
 
     public void update() {
-        if (currentState == IntakeState.UP) {
+        if (currentState == IntakeState.IDLE) {
             intakeMotor.setPower(0);
             return;
         }

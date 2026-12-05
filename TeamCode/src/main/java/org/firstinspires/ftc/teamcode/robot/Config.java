@@ -9,4 +9,8 @@ public class Config {
 
     public static double FLYWHEEL_TPR = 28;
 
+
+    public static double stingerDownPosition = 1;
+    public static double stingerUpPosition = 0.5;
+
 }

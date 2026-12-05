@@ -13,14 +13,13 @@ public class IntakeTest extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         Intake intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"),
-                hardwareMap.get(Servo.class, "intakeDrop"),
                 hardwareMap.get(Servo.class, "stinger"));
 
         waitForStart();
 
         if (isStopRequested()) return;
 
-        intake.setState(Intake.IntakeState.UP);
+        intake.setState(Intake.IntakeState.IDLE);
 
         while (opModeIsActive()) {
             if (gamepad1.circle) {
@@ -29,7 +28,7 @@ public class IntakeTest extends LinearOpMode {
             } else if (gamepad1.square) {
                 intake.setState(Intake.IntakeState.OUTTAKE);
             } else {
-                intake.setState(Intake.IntakeState.DOWN_IDLE);
+                intake.setState(Intake.IntakeState.IDLE);
             }
             telemetry.addData("State", intake.getState());
             telemetry.addData("Gamepad 1 square", gamepad1.square);

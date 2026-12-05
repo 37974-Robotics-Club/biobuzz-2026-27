@@ -58,7 +58,6 @@ public class Hardware {
 
         pusher = hardwareMap.get(DcMotorEx.class, "pusher");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
-        intakeDrop = hardwareMap.get(Servo.class, "intakeDrop");
         stinger = hardwareMap.get(Servo.class, "stinger");
 
 

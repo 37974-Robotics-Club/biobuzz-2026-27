@@ -58,7 +58,7 @@ public class TeleOperation extends LinearOpMode {
             } else if (gamepad1.left_trigger > 0.25 || gamepad2.left_trigger > 0.25) {
                 intake.setState(Intake.IntakeState.OUTTAKE);
             } else {
-                intake.setState(Intake.IntakeState.DOWN_IDLE);
+                intake.setState(Intake.IntakeState.IDLE);
             }
 
             //SHOOTER
