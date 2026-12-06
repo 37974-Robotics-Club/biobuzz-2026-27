@@ -6,6 +6,8 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
@@ -29,9 +31,11 @@ public class TeleopLimelight extends LinearOpMode {
         Shooter pollenShooter = robot.pollenShooter;
 
         boolean PSwasReady = false;
+        boolean wasShooterReady = false;
+        boolean isShooterReady = pollenShooter.isReady();
         boolean autoaim_allowed = true;
-        int autoaim_proportional = 40; //higher numbers are less aggressive
-        int derivative = 2; //implemintation of derivitave is questionable at best for now
+        int autoaim_proportional = 30; //higher numbers are less aggressive
+        double derivative = 2.5; //implemintation of derivitave is questionable at best for now
 
         //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -53,9 +57,12 @@ public class TeleopLimelight extends LinearOpMode {
             double slowModeMultiplier;
             if (gamepad1.left_bumper) {
                 slowModeMultiplier = 0.45;
+            } else if (gamepad1.right_bumper) {
+                slowModeMultiplier = 1;
             } else {
-                slowModeMultiplier = 1.0;
+                slowModeMultiplier = 0.7;
             }
+
             double dpadDrive = 0.0;
             double dpadStrafe = 0.0;
             if (gamepad1.dpad_up) dpadDrive += 1.0;
@@ -127,10 +134,11 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("ty", llresult.getTy());
                 telemetry.addData("ta", llresult.getTa());
                 telemetry.addData("cm", cm);
+                gamepad1.rumbleBlips(2); //mikko gets rumble
+                gamepad2.rumbleBlips(2);
             }
             else{
                 telemetry.addData("Limelight is blind", null);
-                snap_to_center = true;
             }
 
 
@@ -153,16 +161,16 @@ public class TeleopLimelight extends LinearOpMode {
                         turretAdjustment = tx / autoaim_proportional;
                     }
                     //temu version of the derivative variable for testing
-                    if (tx < 5) {
+                    if (tx < 7) {
                         turretAdjustment /= derivative;
-                    } else if (tx > -5) {
+                    } else if (tx > -7) {
                         turretAdjustment /= derivative;
                     }
                 } else { //go to 1.65v
                     double voltage = pollenShooter.getVoltage();
-                    if (voltage < 1.5) {
+                    if (voltage < 1.3) {
                         turretAdjustment = 0.3;
-                    } else if (voltage > 1.8) {
+                    } else if (voltage > 2) {
                         turretAdjustment = -0.3;
                     } else {
                         snap_to_center = false;
@@ -177,14 +185,15 @@ public class TeleopLimelight extends LinearOpMode {
             telemetry.addData("Voltage",pollenShooter.getVoltage());
 
             //RUMBLE (trigger on transition to ready state)
-            boolean justBecameReady = PSisReady && !PSwasReady;
-            if (justBecameReady) {
-                gamepad2.rumble(300);
+            boolean shooterJustBecameReady = isShooterReady && !wasShooterReady;
+            if (shooterJustBecameReady) {
+                gamepad2.rumbleBlips(2);
             }
-            PSwasReady = PSisReady;
+            wasShooterReady = isShooterReady;
 
             intake.update();
 
+            telemetry.addData("Heading", imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
             telemetry.addData("Drive, Strafe", "P1 left stick");
             telemetry.addData("Turn", "P1 right stick x");
             telemetry.addData("Robot-centric drive", "P1 d-pads");
