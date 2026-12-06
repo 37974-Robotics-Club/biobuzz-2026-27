@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Vision.TeleopLimelight;
 import org.firstinspires.ftc.teamcode.robot.Config;
 
 public class Shooter {
@@ -136,12 +137,18 @@ public class Shooter {
     public void turretPower(double power) {
         double voltage = turretFeedback.getVoltage();
         if (power > 0) {
-            if (voltage > 2.7 && voltage < 2.9) {
+            if (voltage > 2.7 && voltage < 2.9) { //slow down before hitting limit
                 turret.setPower(power/2);
-            } else if (voltage < 2.9){
+            } else if (voltage < 2.9){ //go normally if not hitting limit
                 turret.setPower(power);
-            } else {
+            } else { //limit
                 turret.setPower(0);
+                //this could throw an error
+                try {
+                    TeleopLimelight.snap_to_center = true;
+                } catch (Exception e) {
+                    //do nothing, don't remove comment
+                }
             }
         } else {
             if (voltage > 0.4 && voltage < 0.6) {
@@ -150,6 +157,12 @@ public class Shooter {
                 turret.setPower(power);
             } else {
                 turret.setPower(0);
+                //same here
+                try {
+                    TeleopLimelight.snap_to_center = true;
+                } catch (Exception e) {
+                    //do nothing, don't remove comment
+                }
             }
         }
     }

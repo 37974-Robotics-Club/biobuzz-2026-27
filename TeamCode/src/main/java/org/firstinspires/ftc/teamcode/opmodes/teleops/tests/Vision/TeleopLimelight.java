@@ -18,6 +18,7 @@ public class TeleopLimelight extends LinearOpMode {
 
     private Limelight3A limelight;
     private IMU imu;
+    public static boolean snap_to_center = false;
 
     @Override
     public void runOpMode() {
@@ -29,7 +30,8 @@ public class TeleopLimelight extends LinearOpMode {
 
         boolean PSwasReady = false;
         boolean autoaim_allowed = true;
-        int autoaim_proportional = 45; //higher numbers are less aggressive
+        int autoaim_proportional = 40; //higher numbers are less aggressive
+        int derivative = 2; //implemintation of derivitave is questionable at best for now
 
         //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -128,6 +130,7 @@ public class TeleopLimelight extends LinearOpMode {
             }
             else{
                 telemetry.addData("Limelight is blind", null);
+                snap_to_center = true;
             }
 
 
@@ -140,19 +143,31 @@ public class TeleopLimelight extends LinearOpMode {
 
             if (gamepad2.right_stick_x > 0.2 || gamepad2.right_stick_x < -0.2){
                 //player 2 is influencing the turret
-                pollenShooter.turretPower(gamepad2.right_stick_x / 4);
+                pollenShooter.turretPower(gamepad2.right_stick_x / 4.5);
             } else {
-                //full autoaim, if autoaim is off tx will just be 0
-                if (tx < -1) {
-                    turretAdjustment = tx / autoaim_proportional;
-                } else if (tx > 1) {
-                    turretAdjustment = tx / autoaim_proportional;
-                }
-                //temu version of the derivative variable for testing
-                if (tx < 5) {
-                    turretAdjustment /= 1.5;
-                } else if (tx > -5) {
-                    turretAdjustment /= 1.5;
+                if (! snap_to_center) {
+                    //full autoaim, if autoaim is off tx will just be 0
+                    if (tx < -1) {
+                        turretAdjustment = tx / autoaim_proportional;
+                    } else if (tx > 1) {
+                        turretAdjustment = tx / autoaim_proportional;
+                    }
+                    //temu version of the derivative variable for testing
+                    if (tx < 5) {
+                        turretAdjustment /= derivative;
+                    } else if (tx > -5) {
+                        turretAdjustment /= derivative;
+                    }
+                } else { //go to 1.65v
+                    double voltage = pollenShooter.getVoltage();
+                    if (voltage < 1.5) {
+                        turretAdjustment = 0.3;
+                    } else if (voltage > 1.8) {
+                        turretAdjustment = -0.3;
+                    } else {
+                        snap_to_center = false;
+                    }
+
                 }
 
                 pollenShooter.turretPower(turretAdjustment);
