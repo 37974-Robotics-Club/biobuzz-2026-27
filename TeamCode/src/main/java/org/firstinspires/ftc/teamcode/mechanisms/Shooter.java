@@ -136,17 +136,17 @@ public class Shooter {
     public void turretPower(double power) {
         double voltage = turretFeedback.getVoltage();
         if (power > 0) {
-            if (voltage > 2.7 && voltage < 3.1) {
+            if (voltage > 2.7 && voltage < 2.9) {
                 turret.setPower(power/2);
-            } else if (voltage < 3.1){
+            } else if (voltage < 2.9){
                 turret.setPower(power);
             } else {
                 turret.setPower(0);
             }
         } else {
-            if (voltage > 0.2 && voltage < 0.6) {
+            if (voltage > 0.4 && voltage < 0.6) {
                 turret.setPower(power/2);
-            } else if (voltage > 0.2){
+            } else if (voltage > 0.4){
                 turret.setPower(power);
             } else {
                 turret.setPower(0);
