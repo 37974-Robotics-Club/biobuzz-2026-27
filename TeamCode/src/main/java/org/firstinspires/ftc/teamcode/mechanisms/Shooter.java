@@ -31,10 +31,10 @@ public class Shooter {
     private double targetTurretPosition = 0;
 
     private double targetVelocity = 0;
-    public static double kP = 20.0;
+    public static double kP = 29;
     public static double kI = 0.0;
-    public static double kD = 0.0;
-    public static double kF = 11.8;
+    public static double kD = 0.001;
+    public static double kF = 11.95;
 
 
     public enum FlywheelState {

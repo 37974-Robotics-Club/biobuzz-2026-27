@@ -23,10 +23,10 @@ public class ShooterPIDFTuning extends OpMode {
     // use Panels
     public static double targetVelocity = 0.0;
 
-    public static double kP = 20;
+    public static double kP = 29;
     public static double kI = 0.0;
-    public static double kD = 0.0;
-    public static double kF = 11.8;
+    public static double kD = 0.001;
+    public static double kF = 11.95;
 
     private DcMotorEx pollenFlywheel;
     private TelemetryManager panelsTelemetry;
