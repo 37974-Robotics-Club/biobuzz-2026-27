@@ -27,7 +27,8 @@ public class TeleopLimelight extends LinearOpMode {
         Pusher pusher = robot.pusher;
         Shooter pollenShooter = robot.pollenShooter;
 
-        boolean PSwasReady = false;
+        boolean wasShooterReady = false;
+        boolean isShooterReady = pollenShooter.isReady();
         boolean autoaim_allowed = true;
         int autoaim_aggression = 50; //higher numbers are less aggressive
 
@@ -153,12 +154,12 @@ public class TeleopLimelight extends LinearOpMode {
 
             telemetry.addData("Voltage",pollenShooter.getVoltage());
 
-            //RUMBLE (trigger on transition to ready state)
-            boolean justBecameReady = PSisReady && !PSwasReady;
-            if (justBecameReady) {
-                gamepad2.rumble(300);
+            //RUMBLE
+            boolean shooterJustBecameReady = isShooterReady && !wasShooterReady;
+            if (shooterJustBecameReady) {
+                gamepad2.rumbleBlips(2);
             }
-            PSwasReady = PSisReady;
+            wasShooterReady = isShooterReady;
 
             intake.update();
 
