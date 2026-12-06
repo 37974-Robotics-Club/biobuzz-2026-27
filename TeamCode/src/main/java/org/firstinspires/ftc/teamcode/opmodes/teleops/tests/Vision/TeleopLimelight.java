@@ -28,10 +28,12 @@ public class TeleopLimelight extends LinearOpMode {
         Shooter pollenShooter = robot.pollenShooter;
 
         boolean PSwasReady = false;
+        boolean autoaim_allowed = true;
+        int autoaim_aggression = 50; //higher numbers are less aggressive
 
         //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.pipelineSwitch(0); // should be set to apriltags
+        limelight.pipelineSwitch(0); // red alliance
         imu = hardwareMap.get(IMU.class, "imu");
         RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP,
                 RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
@@ -109,7 +111,8 @@ public class TeleopLimelight extends LinearOpMode {
             limelight.updateRobotOrientation(orientation.getYaw());
             LLResult  llresult = limelight.getLatestResult();
             double turretAdjustment = 0;
-            if (llresult != null && llresult.isValid()){
+            double tx = 0;
+            if (llresult != null && llresult.isValid() && autoaim_allowed){
                 telemetry.addData("Limelight is online", null);
                 Pose3D botpose = llresult.getBotpose(); //add MT2 for better accuracy but requires more setup
                 double ta = llresult.getTa();
@@ -117,17 +120,11 @@ public class TeleopLimelight extends LinearOpMode {
                 if (ta > 0) {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
                 }
-                double tx = llresult.getTx();
+                tx = llresult.getTx();
                 telemetry.addData("tx", llresult.getTx());
                 telemetry.addData("ty", llresult.getTy());
                 telemetry.addData("ta", llresult.getTa());
                 telemetry.addData("cm", cm);
-
-                if (tx < 1) {
-                    turretAdjustment = tx / 40;
-                } else if (tx > 1) {
-                    turretAdjustment = tx / 40;
-                }
             }
             else{
                 telemetry.addData("Limelight is blind", null);
@@ -135,11 +132,25 @@ public class TeleopLimelight extends LinearOpMode {
 
 
             //TURRET
-            if (gamepad2.dpad_up) {
-                pollenShooter.turretPower(turretAdjustment);
-            } else {
-                pollenShooter.turretPower(0);
+            if (gamepad2.dpad_up){
+                autoaim_allowed = true;
+            } else if (gamepad2.dpad_down) {
+                autoaim_allowed = false;
             }
+
+            if (gamepad2.right_stick_x > 0.2 || gamepad2.right_stick_x < -0.2){
+                //player 2 is influencing the turret
+                pollenShooter.turretPower(gamepad2.right_stick_x / 3);
+            } else {
+                //full autoaim, if autoaim is off tx will just be 0
+                if (tx < 1) {
+                    turretAdjustment = tx / autoaim_aggression;
+                } else if (tx > 1) {
+                    turretAdjustment = tx / autoaim_aggression;
+                }
+                pollenShooter.turretPower(turretAdjustment);
+            }
+
             telemetry.addData("Voltage",pollenShooter.getVoltage());
 
             //RUMBLE (trigger on transition to ready state)
