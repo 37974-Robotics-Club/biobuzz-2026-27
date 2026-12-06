@@ -20,7 +20,7 @@ public class TeleopLimelight extends LinearOpMode {
 
     private Limelight3A limelight;
     private IMU imu;
-    public static boolean snap_to_center = false;
+    public static boolean snap_to_center = true;
 
     @Override
     public void runOpMode() {
@@ -44,6 +44,7 @@ public class TeleopLimelight extends LinearOpMode {
         RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP,
                 RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
         imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
+        snap_to_center = true;
 
         waitForStart();
 
@@ -151,7 +152,7 @@ public class TeleopLimelight extends LinearOpMode {
 
             if (gamepad2.right_stick_x > 0.2 || gamepad2.right_stick_x < -0.2){
                 //player 2 is influencing the turret
-                pollenShooter.turretPower(gamepad2.right_stick_x / 4.5);
+                pollenShooter.turretPower(gamepad2.right_stick_x / 5);
             } else {
                 if (! snap_to_center) {
                     //full autoaim, if autoaim is off tx will just be 0
