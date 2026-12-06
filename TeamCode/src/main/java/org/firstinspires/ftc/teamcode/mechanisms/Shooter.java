@@ -145,7 +145,7 @@ public class Shooter {
                 turret.setPower(0);
                 //this could throw an error
                 try {
-                    TeleopLimelight.snap_to_center = true;
+                    //TeleopLimelight.snap_to_center = true;
                 } catch (Exception e) {
                     //do nothing, don't remove comment
                 }
@@ -159,7 +159,7 @@ public class Shooter {
                 turret.setPower(0);
                 //same here
                 try {
-                    TeleopLimelight.snap_to_center = true;
+                    //TeleopLimelight.snap_to_center = true;
                 } catch (Exception e) {
                     //do nothing, don't remove comment
                 }
