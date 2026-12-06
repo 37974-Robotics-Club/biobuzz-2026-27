@@ -20,7 +20,7 @@ public class TeleopLimelight extends LinearOpMode {
 
     private Limelight3A limelight;
     private IMU imu;
-    public static boolean snap_to_center = true;
+    public static boolean snap_to_center = false;
 
     @Override
     public void runOpMode() {
@@ -44,7 +44,6 @@ public class TeleopLimelight extends LinearOpMode {
         RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP,
                 RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
         imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
-        snap_to_center = true;
 
         waitForStart();
 
@@ -94,26 +93,19 @@ public class TeleopLimelight extends LinearOpMode {
 
             //SHOOTER
             if (gamepad2.cross) {
-                pollenShooter.setTargetVelocity(2600);
+                pollenShooter.setTargetVelocity(2550);
             } else {
                 pollenShooter.setTargetVelocity(0);
             }
             boolean PSisReady = pollenShooter.isReady();
 
             //PUSHER
-            if (gamepad2.right_bumper && PSisReady) {
+            if (gamepad2.right_bumper) {
                 pusher.setState(Pusher.PusherState.FEEDING);
             } else if (gamepad2.left_bumper) {
                 pusher.setState(Pusher.PusherState.REVERSE);
             } else {
                 pusher.setState(Pusher.PusherState.IDLE);
-            }
-
-            //HOOD
-            if (-gamepad2.left_stick_y < -0.2) {
-                pollenShooter.hoodDown();
-            } else if (-gamepad2.left_stick_y > 0.2) {
-                pollenShooter.hoodUp();
             }
 
             //LIMELIGHT
@@ -122,11 +114,11 @@ public class TeleopLimelight extends LinearOpMode {
             LLResult  llresult = limelight.getLatestResult();
             double turretAdjustment = 0;
             double tx = 0;
+            double cm = -1;
             if (llresult != null && llresult.isValid() && autoaim_allowed){
                 telemetry.addData("Limelight is online", null);
                 Pose3D botpose = llresult.getBotpose(); //add MT2 for better accuracy but requires more setup
                 double ta = llresult.getTa();
-                double cm = -1;
                 if (ta > 0) {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
                 }
@@ -136,10 +128,18 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("ta", llresult.getTa());
                 telemetry.addData("cm", cm);
                 gamepad1.rumbleBlips(2); //mikko gets rumble
-                gamepad2.rumbleBlips(2);
+                //gamepad2.rumbleBlips(2);
             }
             else{
                 telemetry.addData("Limelight is blind", null);
+            }
+
+            //HOOD
+            double hoodangle = 0.00969 * cm - 0.883;
+            if (pollenShooter.getHoodPosition() > hoodangle) {
+                pollenShooter.hoodDown();
+            } else {
+                pollenShooter.hoodUp();
             }
 
 
