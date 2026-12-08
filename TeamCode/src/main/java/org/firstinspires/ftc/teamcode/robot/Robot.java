@@ -42,13 +42,5 @@ public class Robot {
                 hardware.pollenTurret,
                 hardware.pollenTurretFeedback
         );
-
-//        nectarShooter = new Shooter(
-//                hardware.nectarFlywheel,
-//                hardware.nectarHood,
-//                hardware.nectarTurret,
-//                hardware.nectarTurretFeedback
-//        );
-
     }
 }
