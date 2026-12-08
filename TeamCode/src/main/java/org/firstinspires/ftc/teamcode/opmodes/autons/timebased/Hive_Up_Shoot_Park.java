@@ -21,6 +21,7 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
         Pusher pusher = robot.pusher;
 
         intake.setState(Intake.IntakeState.IDLE);
+        intake.setStingerPosition(Config.stingerUpPosition);
 
 
 
