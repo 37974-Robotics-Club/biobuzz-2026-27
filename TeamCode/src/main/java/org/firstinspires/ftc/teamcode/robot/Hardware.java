@@ -27,14 +27,8 @@ public class Hardware {
     public CRServo pollenTurret;
     public AnalogInput pollenTurretFeedback;
 
-//    public DcMotorEx nectarFlywheel;
-//    public Servo nectarHood;
-//    public CRServo nectarTurret;
-//    public AnalogInput nectarTurretFeedback;
-  
     public DcMotorEx pusher;
     public DcMotorEx intake;
-    public Servo intakeDrop;
     public Servo stinger;
   
     public IMU imu;
@@ -52,11 +46,6 @@ public class Hardware {
         pollenTurret = hardwareMap.get(CRServo.class, "pollenTurret");
         pollenTurretFeedback = hardwareMap.get(AnalogInput.class, "pollenTurretFeedback");
 
-//        nectarFlywheel = hardwareMap.get(DcMotorEx.class, "nectarFlywheel");
-//        nectarHood = hardwareMap.get(Servo.class, "nectarHood");
-//        nectarTurret = hardwareMap.get(CRServo.class, "nectarTurret");
-//        nectarTurretFeedback = hardwareMap.get(AnalogInput.class, "nectarTurretFeedback");
-
         pusher = hardwareMap.get(DcMotorEx.class, "pusher");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         stinger = hardwareMap.get(Servo.class, "stinger");
@@ -69,7 +58,6 @@ public class Hardware {
 
         pollenFlywheel.setDirection(DcMotorSimple.Direction.FORWARD);
         pollenTurret.setDirection(CRServo.Direction.FORWARD);
-        //nectarTurret.setDirection(CRServo.Direction.FORWARD);
         pusher.setDirection(DcMotorSimple.Direction.FORWARD);
         intake.setDirection(DcMotorSimple.Direction.FORWARD);
 
@@ -79,7 +67,6 @@ public class Hardware {
         backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         pollenFlywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        //nectarFlywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         pusher.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
@@ -88,7 +75,6 @@ public class Hardware {
         backLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         backRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         pollenFlywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        //nectarFlywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         pusher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
