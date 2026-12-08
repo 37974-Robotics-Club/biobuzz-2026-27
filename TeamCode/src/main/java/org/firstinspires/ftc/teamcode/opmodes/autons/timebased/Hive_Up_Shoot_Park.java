@@ -31,14 +31,14 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
         }
 
         intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerIntakeDrop);
+        intake.setStingerPosition(Config.stingerIntakeDrop); // move stinger to bring intake down with it
         sleep(400);
-        intake.setStingerPosition(Config.stingerUpPosition);
-        pollenShooter.setHoodPosition(0.78);
-        pollenShooter.setTargetVelocity(2480);
-        sleep(900);
-        pusher.setPusherPower(0.7);
-        intake.setManualIntakePower(0.75);
+        intake.setStingerPosition(Config.stingerUpPosition); //brin gsitnger back up
+        pollenShooter.setHoodPosition(0.78); // prepare hood
+        pollenShooter.setTargetVelocity(2480); //run shooter
+        sleep(900); //wait for spin up
+        pusher.setPusherPower(0.7); //run pusher
+        intake.setManualIntakePower(0.75); //run intake (support pusher)
         sleep(150);
         pusher.setPusherPower(0.7);
         sleep(500);
@@ -47,11 +47,11 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
         robot.drivetrain.robotCentricDrive(0, 0, -0.75);
         sleep(200);
         robot.drivetrain.robotCentricDrive(0, 0.75, 0);
-        intake.setManualIntakePower(0);
+        intake.setManualIntakePower(0); //turn off intake
         pusher.setPusherPower(0.7);
         sleep(1500);
         robot.drivetrain.robotCentricDrive(0, 0, 0);
-        pollenShooter.setTargetVelocity(0);
+        pollenShooter.setTargetVelocity(0); //turn off shooter
         sleep(500);
         robot.drivetrain.robotCentricDrive(0, 0, 0.75);
         sleep(400);
