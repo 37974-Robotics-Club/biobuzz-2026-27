@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.autons.pedropaths;
+package org.firstinspires.ftc.teamcode.opmodes.autons.pedropaths.blue;
 
 import com.pedropathing.api.Paths;
 
@@ -17,19 +17,19 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(group = "pedro")
-public class TestPath extends LinearOpMode {
+public class B_Down_Park extends LinearOpMode {
 
     private Follower follower;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
-    private final Pose start = poseFactory.of(56.3912, 8.0844, 90);
-    private final Pose path1 = poseFactory.of(7.7055, 7.7735, 180);
+    private final Pose start = poseFactory.of(14.4228, 133.2915, 90);
+    private final Pose park = poseFactory.of(14.2989, 117.6697, 270);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1())
+                follow(follower, park())
         );
     }
 
@@ -60,7 +60,7 @@ public class TestPath extends LinearOpMode {
         }
     }
 
-    public Path path1() {
-        return Paths.line(start, path1).constant(path1);
+    public Path park() {
+        return Paths.line(start, park).constant(park);
     }
 }

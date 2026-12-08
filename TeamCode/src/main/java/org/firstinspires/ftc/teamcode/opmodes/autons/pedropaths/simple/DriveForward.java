@@ -1,6 +1,5 @@
-package org.firstinspires.ftc.teamcode.opmodes.autons.pedropaths;
+package org.firstinspires.ftc.teamcode.opmodes.autons.pedropaths.simple;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -10,7 +9,6 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -19,19 +17,19 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(group = "pedro")
-public class R_Down_Park extends LinearOpMode {
+public class DriveForward extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(14.4228, 133.2915, 90);
-    private final Pose park = poseFactory.of(14.2989, 117.6697, 270);
+    private final Pose start = poseFactory.of(56, 8, 90);
+    private final Pose path1 = poseFactory.of(56, 36, 90);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, park())
+                follow(follower, path1())
         );
     }
 
@@ -62,7 +60,7 @@ public class R_Down_Park extends LinearOpMode {
         }
     }
 
-    public Path park() {
-        return Paths.line(start, park).constant(park);
+    public Path path1() {
+        return Paths.line(start, path1).linear(start, path1);
     }
 }

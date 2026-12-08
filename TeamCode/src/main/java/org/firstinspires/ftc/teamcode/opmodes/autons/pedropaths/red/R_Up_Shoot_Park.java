@@ -1,6 +1,5 @@
-package org.firstinspires.ftc.teamcode.opmodes.autons.pedropaths;
+package org.firstinspires.ftc.teamcode.opmodes.autons.pedropaths.red;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -10,7 +9,6 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -19,19 +17,23 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(group = "pedro")
-public class DriveForward extends LinearOpMode {
+public class R_Up_Shoot_Park extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(56, 36, 90);
+    private final Pose start = poseFactory.of(55.0227, 8.1912, 90);
+    private final Pose shootPrepare = poseFactory.of(45.404, 21.6955, 70);
+    private final Pose parkStart = poseFactory.of(45.404, 21.6955, 70);
+    private final Pose park = poseFactory.of(10.5903, 92.416, 90);
+    private final Pose parkControl1 = poseFactory.of(28.5837, 46.225, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1())
+                follow(follower, shootPrepare()),
+                follow(follower, park())
         );
     }
 
@@ -62,7 +64,11 @@ public class DriveForward extends LinearOpMode {
         }
     }
 
-    public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+    public Path shootPrepare() {
+        return Paths.line(start, shootPrepare).linear(start, shootPrepare);
+    }
+
+    public Path park() {
+        return Paths.curve(parkStart, parkControl1, park).linear(parkStart, park);
     }
 }
