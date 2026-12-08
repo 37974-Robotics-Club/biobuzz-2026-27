@@ -51,7 +51,7 @@ public class Drivetrain {
 
     public void fieldCentricDrive(double strafe, double forward, double rotation) {
 
-        double heading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+        double heading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
         double rotatedX = strafe * Math.cos(-heading) - forward * Math.sin(-heading);
         double rotatedY = strafe * Math.sin(-heading) + forward * Math.cos(-heading);
 
