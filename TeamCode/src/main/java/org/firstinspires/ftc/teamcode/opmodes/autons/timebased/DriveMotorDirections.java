@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 
-@Autonomous
+@Autonomous(group = "time")
 public class DriveMotorDirections extends LinearOpMode {
 
 

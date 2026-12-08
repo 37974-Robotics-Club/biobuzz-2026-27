@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.robot.Config;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(group = "no pedro")
+@Autonomous(group = "time")
 public class Hive_Up_Shoot_Park extends LinearOpMode {
 
     @Override

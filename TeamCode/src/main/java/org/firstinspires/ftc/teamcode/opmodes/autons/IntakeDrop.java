@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.robot.Config;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(name = "RUN IF NO OTHER AUTO", group = "no pedro")
+@Autonomous(name = "RUN IF NO OTHER AUTO")
 public class IntakeDrop extends LinearOpMode {
 
     @Override

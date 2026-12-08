@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.robot.Config;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(group = "no pedro")
+@Autonomous(group = "time")
 public class Hive_Down_Park extends LinearOpMode {
 
     @Override
