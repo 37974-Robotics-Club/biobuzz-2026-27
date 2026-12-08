@@ -40,10 +40,6 @@ public class TeleopLimelight extends LinearOpMode {
         //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(0); // red alliance
-        imu = hardwareMap.get(IMU.class, "imu");
-        RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
-        imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
 
         waitForStart();
 
@@ -109,9 +105,9 @@ public class TeleopLimelight extends LinearOpMode {
             }
 
             //LIMELIGHT
-            YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
-            limelight.updateRobotOrientation(orientation.getYaw());
-            LLResult  llresult = limelight.getLatestResult();
+            YawPitchRollAngles orientation = robot.hardware.imu.getRobotYawPitchRollAngles();
+            robot.hardware.limelight.updateRobotOrientation(orientation.getYaw());
+            LLResult  llresult = robot.hardware.limelight.getLatestResult();
             double turretAdjustment = 0;
             double tx = 0;
             double cm = -1;
@@ -194,7 +190,7 @@ public class TeleopLimelight extends LinearOpMode {
 
             intake.update();
 
-            telemetry.addData("Heading", imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
+            telemetry.addData("Heading", robot.hardware.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
             telemetry.addData("Drive, Strafe", "P1 left stick");
             telemetry.addData("Turn", "P1 right stick x");
             telemetry.addData("Robot-centric drive", "P1 d-pads");
