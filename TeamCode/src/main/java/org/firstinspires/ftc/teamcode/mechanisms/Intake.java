@@ -50,8 +50,20 @@ public class Intake {
         }
     }
 
-    public void setManualIntakePower(double intakeManualPower) {
-        intakeMotor.setPower(intakeManualPower);
+    public void setManualIntakePower(double intakeManualPowerOVERRIDESTATEMACHINE) {
+        intakeMotor.setPower(intakeManualPowerOVERRIDESTATEMACHINE);
+    }
+
+    public void stop() {
+        this.setState(IntakeState.IDLE);
+    }
+
+    public void in() {
+        this.setState(IntakeState.INTAKE);
+    }
+
+    public void out() {
+        this.setState(IntakeState.OUTTAKE);
     }
 
 
