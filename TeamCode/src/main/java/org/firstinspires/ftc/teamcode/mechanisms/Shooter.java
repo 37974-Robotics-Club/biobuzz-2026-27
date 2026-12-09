@@ -6,7 +6,6 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Vision.TeleopLimelight;
 import org.firstinspires.ftc.teamcode.robot.Config;
 
 public class Shooter {
@@ -60,6 +59,7 @@ public class Shooter {
         this.setHoodPosition(targetHoodPosition);
     }
 
+    //FLYWHEEL
     public void setPIDFCoefficients(double kP, double kI, double kD, double kF) {
         this.flywheel.setPIDFCoefficients(
                 DcMotorEx.RunMode.RUN_USING_ENCODER,
@@ -111,6 +111,8 @@ public class Shooter {
         flywheel.setVelocity(targetVelocity);
     }
 
+
+    //HOOD
     public void setHoodPosition(double position) {
         targetHoodPosition = Math.max(0.25, Math.min(0.97, position));
         hood.setPosition(targetHoodPosition);
@@ -134,6 +136,8 @@ public class Shooter {
         return hood.getPosition();
     }
 
+
+    //TURRET
     public void turretPower(double power) {
         double voltage = turretFeedback.getVoltage();
         if (power > 0) {
