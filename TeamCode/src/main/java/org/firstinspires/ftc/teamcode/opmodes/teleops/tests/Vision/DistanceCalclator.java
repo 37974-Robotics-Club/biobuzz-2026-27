@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Limelight;
+package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Vision;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
-public class Calibrate extends OpMode{
+public class DistanceCalclator extends OpMode {
 
     private Limelight3A limelight;
     private IMU imu;
@@ -39,19 +39,15 @@ public class Calibrate extends OpMode{
         if (llresult != null && llresult.isValid()){
             telemetry.addData("Limelight is online", null);
             Pose3D botpose = llresult.getBotpose(); //add MT2 for better accuracy but requires more setup
-
-            double tx = llresult.getTx();
-
-            telemetry.addData("tx", tx);
-
-            // left or right
-            if (tx < 0.1) {
-                telemetry.addData("LEFT",null);
-            } else if (tx > 0.1) {
-                telemetry.addData("RIGHT",null);
-            } else {
-                telemetry.addData("CENTERED", null);
+            double ta = llresult.getTa();
+            double cm = -1;
+            if (ta > 0) {
+                cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
             }
+            telemetry.addData("tx", llresult.getTx());
+            telemetry.addData("ty", llresult.getTy());
+            telemetry.addData("ta", llresult.getTa());
+            telemetry.addData("cm", cm);
         }
         else{
             telemetry.addData("Limelight is blind", null);
