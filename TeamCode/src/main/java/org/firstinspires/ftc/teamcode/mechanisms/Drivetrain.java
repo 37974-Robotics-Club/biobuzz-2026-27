@@ -36,7 +36,7 @@ public class Drivetrain {
         smoothedStrafe *= Config.STRAFE_COMPENSATION;
 
         double denominator = Math.max(Math.abs(smoothedDrive) + Math.abs(smoothedStrafe) + Math.abs(smoothedTurn), 1.0);
-        double speedLimit = 0.95;
+        double speedLimit = 1.0;
 
         double frontLeftPower = ((smoothedDrive + smoothedStrafe + smoothedTurn) / denominator) * speedLimit;
         double backLeftPower = ((smoothedDrive - smoothedStrafe + smoothedTurn) / denominator) * speedLimit;
