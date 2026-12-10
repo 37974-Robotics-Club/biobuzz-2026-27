@@ -132,11 +132,7 @@ public class TeleopLimelight extends LinearOpMode {
 
             //HOOD
             double hoodangle = 0.00969 * cm - 0.883;
-            if (pollenShooter.getHoodPosition() > hoodangle) {
-                pollenShooter.hoodDown();
-            } else {
-                pollenShooter.hoodUp();
-            }
+            pollenShooter.setHoodPosition(hoodangle);
 
 
             //TURRET
