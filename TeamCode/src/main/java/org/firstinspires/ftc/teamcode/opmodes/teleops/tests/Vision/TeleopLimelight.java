@@ -154,9 +154,7 @@ public class TeleopLimelight extends LinearOpMode {
                         turretAdjustment = tx / autoaim_proportional;
                     }
                     //temu version of the derivative variable for testing
-                    if (tx < 7) {
-                        turretAdjustment /= derivative;
-                    } else if (tx > -7) {
+                    if (Math.abs(tx) < 7) {
                         turretAdjustment /= derivative;
                     }
                 } else { //go to 1.65v
