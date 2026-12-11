@@ -1,18 +1,14 @@
-package org.firstinspires.ftc.teamcode.opmodes.teleops.tests;
+package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Drive;
 
-import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-
 @TeleOp(group = "tests")
-public class PinpointTest extends LinearOpMode {
+public class DriveMotorEncoderTest extends LinearOpMode {
+
     @Override
     public void runOpMode() throws InterruptedException {
 
@@ -21,19 +17,27 @@ public class PinpointTest extends LinearOpMode {
         DcMotorEx backRight = hardwareMap.get(DcMotorEx.class, "backRight");
         DcMotorEx backLeft = hardwareMap.get(DcMotorEx.class, "backLeft");
 
-        GoBildaPinpointDriver pinpoint =
-                hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
         backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        frontLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        frontRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        backLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        backRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        frontLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        frontRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        backLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        backRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+
 
         waitForStart();
 
         if (isStopRequested()) return;
 
         while (opModeIsActive()) {
-            pinpoint.update();
-
             double y = -gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x * 1.1;
             double rx = gamepad1.right_stick_x;
@@ -49,19 +53,20 @@ public class PinpointTest extends LinearOpMode {
             frontRight.setPower(frontRightPower);
             backRight.setPower(backRightPower);
 
-            if (gamepad1.share) {
-                pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0));
-            }
-
-            telemetry.addData("X", "%.2f in",
-                    pinpoint.getPosX(DistanceUnit.INCH));
-
-            telemetry.addData("Y", "%.2f in",
-                    pinpoint.getPosY(DistanceUnit.INCH));
-
-            telemetry.addData("Heading", "%.2f°",
-                    pinpoint.getHeading(AngleUnit.DEGREES));
-
+            telemetry.addData("Front Left Encoder", frontLeft.getCurrentPosition());
+            telemetry.addData("Front Right Encoder", frontRight.getCurrentPosition());
+            telemetry.addData("Back Left Encoder", backLeft.getCurrentPosition());
+            telemetry.addData("Back Right Encoder", backRight.getCurrentPosition());
+            telemetry.addLine();
+            telemetry.addData("Front Left Velocity", frontLeft.getVelocity());
+            telemetry.addData("Front Right Velocity", frontRight.getVelocity());
+            telemetry.addData("Back Left Velocity", backLeft.getVelocity());
+            telemetry.addData("Back Right Velocity", backRight.getVelocity());
+            telemetry.addLine();
+            telemetry.addData("Front Left Power", frontLeftPower);
+            telemetry.addData("Front Right Power", frontRightPower);
+            telemetry.addData("Back Left Power", backLeftPower);
+            telemetry.addData("Back Right Power", backRightPower);
             telemetry.update();
         }
     }

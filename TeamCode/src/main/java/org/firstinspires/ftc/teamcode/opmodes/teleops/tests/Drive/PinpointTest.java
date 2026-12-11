@@ -1,13 +1,17 @@
-package org.firstinspires.ftc.teamcode.opmodes.teleops.tests;
+package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Drive;
 
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+
 @TeleOp(group = "tests")
-public class DrivetrainTestRobotCentric extends LinearOpMode {
+public class PinpointTest extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
@@ -16,6 +20,7 @@ public class DrivetrainTestRobotCentric extends LinearOpMode {
         DcMotorEx backRight = hardwareMap.get(DcMotorEx.class, "backRight");
         DcMotorEx backLeft = hardwareMap.get(DcMotorEx.class, "backLeft");
 
+        GoBildaPinpointDriver pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
         backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -25,6 +30,8 @@ public class DrivetrainTestRobotCentric extends LinearOpMode {
         if (isStopRequested()) return;
 
         while (opModeIsActive()) {
+            pinpoint.update();
+
             double y = -gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x * 1.1;
             double rx = gamepad1.right_stick_x;
@@ -39,6 +46,17 @@ public class DrivetrainTestRobotCentric extends LinearOpMode {
             backLeft.setPower(backLeftPower);
             frontRight.setPower(frontRightPower);
             backRight.setPower(backRightPower);
+
+            if (gamepad1.share) {
+                pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0));
+            }
+
+            telemetry.addData("Pinpoint Reset", "Gamepad 1 Share");
+            telemetry.addLine();
+            telemetry.addData("X", "%.2f in", pinpoint.getPosX(DistanceUnit.INCH));
+            telemetry.addData("Y", "%.2f in", pinpoint.getPosY(DistanceUnit.INCH));
+            telemetry.addData("Heading", "%.2f°", pinpoint.getHeading(AngleUnit.DEGREES));
+            telemetry.update();
         }
     }
 }

@@ -3,15 +3,20 @@ package org.firstinspires.ftc.teamcode.robot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
+import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 
 public class Robot {
 
     /**
-     * represents the whole robot by initializing hardware and "compiling" all the mechanisms together
+     * Represents the whole robot by initializing hardware and compiling all mechanisms together
      */
     public final Hardware hardware;
-
     public final Drivetrain drivetrain;
+    public final Shooter pollenShooter;
+    public final Pusher pusher;
+    public final Intake intake;
 
     public Robot(HardwareMap hardwareMap) {
 
@@ -24,6 +29,17 @@ public class Robot {
                 hardware.backLeft,
                 hardware.backRight,
                 hardware.imu
+        );
+
+        pusher = new Pusher(hardware.pusher);
+
+        intake = new Intake(hardware.intake, hardware.stinger);
+
+        pollenShooter = new Shooter(
+                hardware.pollenFlywheel,
+                hardware.pollenHood,
+                hardware.pollenTurret,
+                hardware.pollenTurretFeedback
         );
 
     }

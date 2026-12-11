@@ -7,5 +7,11 @@ public class Config {
      */
     public static double STRAFE_COMPENSATION = 1.1;
 
+    public static double FLYWHEEL_TPR = 28;
+
+
+    public static double stingerDownPosition = 0.97;
+    public static double stingerUpPosition = 0.6;
+    public static double stingerIntakeDrop = 0.75;
 
 }

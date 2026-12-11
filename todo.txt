@@ -1,0 +1,11 @@
+- complete turret, hood, shooter tuning
+- ensure dynamic hood and vel are working
+- finish mechanism classes with logic
+- autos with more actions
+- fix robot jittering. (conds: field centric; heading back; gamepad command back)
+- finish assigning controls
+- leds?????? (mikko)
+- if all complete before comp (by some miracle), drive practice
+
+
+No point trying to make 360 turret (we can spend more time fixing other stuff and making a decent auton), drivers will need to work around it

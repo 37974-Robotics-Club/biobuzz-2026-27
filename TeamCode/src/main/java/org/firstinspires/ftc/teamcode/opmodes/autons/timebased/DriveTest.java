@@ -1,11 +1,11 @@
-package org.firstinspires.ftc.teamcode.opmodes.autons;
+package org.firstinspires.ftc.teamcode.opmodes.autons.timebased;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous
+@Autonomous(group = "time")
 public class DriveTest extends LinearOpMode {
 
     @Override
