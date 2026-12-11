@@ -23,11 +23,11 @@ public class B_Up_Shoot_Park extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
-    private final Pose start = poseFactory.of(55.0227, 8.1912, 90);
-    private final Pose shootPrepare = poseFactory.of(45.404, 21.6955, 70);
-    private final Pose parkStart = poseFactory.of(45.404, 21.6955, 70);
-    private final Pose park = poseFactory.of(10.5903, 92.416, 90);
-    private final Pose parkControl1 = poseFactory.of(28.5837, 46.225, 0);
+    private final Pose start = poseFactory.of(55.0227, 8.1912, 270);
+    private final Pose shootPrepare = poseFactory.of(42.0487, 18.5167, 240);
+    private final Pose parkStart = poseFactory.of(42.0487, 18.5167, 240);
+    private final Pose park = poseFactory.of(15.0053, 90.4735, 270);
+    private final Pose parkControl1 = poseFactory.of(20.8134, 37.7483, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
