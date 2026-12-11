@@ -90,13 +90,6 @@ public class TeleopLimelight extends LinearOpMode {
                 intake.setState(Intake.IntakeState.IDLE);
             }
 
-            //SHOOTER
-            if (gamepad2.cross) {
-                pollenShooter.setTargetVelocity(2500);
-            } else {
-                pollenShooter.setTargetVelocity(0);
-            }
-            boolean PSisReady = pollenShooter.isReady();
 
             //PUSHER
             if (gamepad2.right_bumper) {
@@ -138,6 +131,14 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("Limelight is blind", null);
             }
 
+            //SHOOTER
+            double targetVelocity = 2400 + 15 * Math.max(0, cm - 160);
+            if (gamepad2.cross) {
+                pollenShooter.setTargetVelocity(targetVelocity);
+            } else {
+                pollenShooter.setTargetVelocity(0);
+            }
+            boolean PSisReady = pollenShooter.isReady();
 
             //TURRET
             if (gamepad2.dpad_up){
