@@ -55,12 +55,12 @@ public class R_Up_Shoot_Park extends LinearOpMode {
 
                 //prepare for shot
                 instant(() -> {
-                    pollenShooter.setHoodPosition(0.78);
-                    pollenShooter.setTargetVelocity(2480);
+                    pollenShooter.setHoodPosition(0.6);
+                    pollenShooter.setTargetVelocity(2430);
                 }),
 
                 //wait to spin up
-                waitMs(900),
+                waitMs(800),
 
                 // feed
                 instant(() -> {
