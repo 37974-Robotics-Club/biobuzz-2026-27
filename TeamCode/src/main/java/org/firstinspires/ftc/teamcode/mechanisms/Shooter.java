@@ -35,7 +35,6 @@ public class Shooter {
     public static double kD = 0.001;
     public static double kF = 11.95;
 
-
     public enum FlywheelState {
         IDLE, SPINNING, READY, REVERSE
     }
@@ -59,7 +58,7 @@ public class Shooter {
         this.setHoodPosition(targetHoodPosition);
     }
 
-    //FLYWHEEL
+    // FLYWHEEL
     public void setPIDFCoefficients(double kP, double kI, double kD, double kF) {
         this.flywheel.setPIDFCoefficients(
                 DcMotorEx.RunMode.RUN_USING_ENCODER,
@@ -111,11 +110,15 @@ public class Shooter {
         flywheel.setVelocity(targetVelocity);
     }
 
-
-    //HOOD
+    // HOOD
     public void setHoodPosition(double position) {
         targetHoodPosition = Math.max(0.25, Math.min(0.97, position));
         hood.setPosition(targetHoodPosition);
+    }
+
+    public void setHoodFromDistance(double distanceCm) {
+        double hoodAngle = 0.00969 * distanceCm - 0.883;
+        setHoodPosition(hoodAngle);
     }
 
     public void hoodUp() {
@@ -136,39 +139,65 @@ public class Shooter {
         return hood.getPosition();
     }
 
-
-    //TURRET
+    // TURRET
     public void turretPower(double power) {
         double voltage = turretFeedback.getVoltage();
         if (power > 0) {
-            if (voltage > 2.7 && voltage < 2.9) { //slow down before hitting limit
-                turret.setPower(power/2);
-            } else if (voltage < 2.9){ //go normally if not hitting limit
+            if (voltage > 2.7 && voltage < 2.9) {
+                turret.setPower(power / 2);
+            } else if (voltage < 2.9) {
                 turret.setPower(power);
-            } else { //limit
+            } else {
                 turret.setPower(0);
-                //this could throw an error
                 try {
-                    //TeleopLimelight.snap_to_center = true;
+                    // TeleopLimelight.snap_to_center = true;
                 } catch (Exception e) {
-                    //do nothing, don't remove comment
+                    // do nothing, don't remove comment
                 }
             }
         } else {
             if (voltage > 0.4 && voltage < 0.6) {
-                turret.setPower(power/2);
-            } else if (voltage > 0.4){
+                turret.setPower(power / 2);
+            } else if (voltage > 0.4) {
                 turret.setPower(power);
             } else {
                 turret.setPower(0);
-                //same here
                 try {
-                    //TeleopLimelight.snap_to_center = true;
+                    // same here
                 } catch (Exception e) {
-                    //do nothing, don't remove comment
+                    // do nothing, don't remove comment
                 }
             }
         }
+    }
+
+    public boolean updateTurretAim(double tx, double manualInput, boolean snapToCenter, int autoaimProportional, double derivative) {
+        double turretAdjustment = 0;
+        if (manualInput > 0.2 || manualInput < -0.2) {
+            turretPower(manualInput / 5);
+        } else {
+            if (!snapToCenter) {
+                if (tx < -1) {
+                    turretAdjustment = tx / autoaimProportional;
+                } else if (tx > 1) {
+                    turretAdjustment = tx / autoaimProportional;
+                }
+                if (Math.abs(tx) < 7) {
+                    turretAdjustment /= derivative;
+                }
+            } else {
+                double voltage = getVoltage();
+                if (voltage < 1.3) {
+                    turretAdjustment = 0.3;
+                } else if (voltage > 2) {
+                    turretAdjustment = -0.3;
+                } else {
+                    snapToCenter = false;
+                }
+            }
+            turretPower(turretAdjustment);
+        }
+        return snapToCenter;
     }
 
     public double getVoltage() {
@@ -181,43 +210,4 @@ public class Shooter {
         }
         return Math.abs(getCurrentVelocity()) * 60 / Config.FLYWHEEL_TPR;
     }
-
-
-//    public void setTurretPosition(double position) {
-//        targetTurretPosition = Math.max(TURRET_LEFT_LIMIT, Math.min(TURRET_RIGHT_LIMIT, position));
-//        turret.setPosition(targetTurretPosition);
-//
-//    }
-
-//    public void turretRight() {
-//        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
-//            setTurretPosition(targetTurretPosition + TURRET_INCREMENT);
-//            turretElapsedTime = System.currentTimeMillis();
-//        }
-//    }
-//
-//    public void turretLeft() {
-//        if (System.currentTimeMillis() - turretElapsedTime > TURRET_INTERVAL_MS) {
-//            setTurretPosition(targetTurretPosition - TURRET_INCREMENT);
-//            turretElapsedTime = System.currentTimeMillis();
-//        }
-//    }
-
-
-
-//    public double getTurretTargetPosition() {
-//        return turret.getPosition();
-//    }
-
-
-/*
-    public double getTurretVoltage() {
-        if (turretFeedback != null) {
-            return turretFeedback.getVoltage();
-        }
-        return 0.0;
-    }
-
- */
-
 }
