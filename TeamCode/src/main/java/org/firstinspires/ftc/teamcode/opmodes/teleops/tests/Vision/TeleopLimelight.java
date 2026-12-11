@@ -14,6 +14,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.robot.Robot;
+import org.firstinspires.ftc.teamcode.robot.controllers.MovingAverageFilter;
 
 @TeleOp
 public class TeleopLimelight extends LinearOpMode {
@@ -29,6 +30,8 @@ public class TeleopLimelight extends LinearOpMode {
         Intake intake = robot.intake;
         Pusher pusher = robot.pusher;
         Shooter pollenShooter = robot.pollenShooter;
+
+        MovingAverageFilter filter = new MovingAverageFilter(10);
 
         boolean PSwasReady = false;
         boolean wasShooterReady = false;
@@ -89,7 +92,7 @@ public class TeleopLimelight extends LinearOpMode {
 
             //SHOOTER
             if (gamepad2.cross) {
-                pollenShooter.setTargetVelocity(2550);
+                pollenShooter.setTargetVelocity(2500);
             } else {
                 pollenShooter.setTargetVelocity(0);
             }
@@ -117,6 +120,8 @@ public class TeleopLimelight extends LinearOpMode {
                 double ta = llresult.getTa();
                 if (ta > 0) {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
+                    filter.update(cm);
+                    cm = filter.get();
                     double hoodangle = 0.00969 * cm - 0.883;
                     pollenShooter.setHoodPosition(hoodangle);
                 }
