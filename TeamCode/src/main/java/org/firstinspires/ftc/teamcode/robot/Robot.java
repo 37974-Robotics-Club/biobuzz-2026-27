@@ -6,7 +6,6 @@ import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
-import org.firstinspires.ftc.teamcode.vision.Limelight;
 
 public class Robot {
 
@@ -18,7 +17,6 @@ public class Robot {
     public final Shooter pollenShooter;
     public final Pusher pusher;
     public final Intake intake;
-    public final Limelight limelight;
 
     public Robot(HardwareMap hardwareMap) {
 
@@ -44,6 +42,5 @@ public class Robot {
                 hardware.pollenTurretFeedback
         );
 
-        limelight = new Limelight(hardware.limelight);
     }
 }

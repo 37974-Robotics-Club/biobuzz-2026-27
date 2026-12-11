@@ -117,22 +117,21 @@ public class TeleopLimelight extends LinearOpMode {
                 double ta = llresult.getTa();
                 if (ta > 0) {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
+                    double hoodangle = 0.00969 * cm - 0.883;
+                    pollenShooter.setHoodPosition(hoodangle);
                 }
+
                 tx = llresult.getTx();
                 telemetry.addData("tx", llresult.getTx());
                 telemetry.addData("ty", llresult.getTy());
                 telemetry.addData("ta", llresult.getTa());
                 telemetry.addData("cm", cm);
                 gamepad1.rumbleBlips(2); //mikko gets rumble
-                //gamepad2.rumbleBlips(2);
+                gamepad2.rumbleBlips(2);
             }
             else{
                 telemetry.addData("Limelight is blind", null);
             }
-
-            //HOOD
-            double hoodangle = 0.00969 * cm - 0.883;
-            pollenShooter.setHoodPosition(hoodangle);
 
 
             //TURRET
