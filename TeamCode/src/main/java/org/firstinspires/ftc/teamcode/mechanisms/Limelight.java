@@ -75,4 +75,9 @@ public class Limelight {
             this.result = result;
         }
     }
+
+    public TargetData update(double yaw, boolean autoaimAllowed) {
+        updateRobotOrientation(yaw);
+        return getTargetData(autoaimAllowed);
+    }
 }
