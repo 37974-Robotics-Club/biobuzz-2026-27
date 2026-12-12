@@ -11,6 +11,7 @@ public class Intake {
 
     private final DcMotorEx intakeMotor;
     private final Servo stinger;
+    private final Servo intakeDrop;
 
     public double intakeTargetPower = 0;
 
@@ -23,12 +24,14 @@ public class Intake {
 
     private IntakeState currentState = IntakeState.IDLE;
 
-    public Intake(DcMotorEx intake, Servo stinger) {
+    public Intake(DcMotorEx intake, Servo stinger, Servo intakeDrop) {
         this.intakeMotor = intake;
         this.stinger = stinger;
+        this.intakeDrop = intakeDrop;
         this.intakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         currentState = IntakeState.IDLE;
         stinger.setPosition(Config.stingerUpPosition);
+        intakeDrop.setPosition(Config.INTAKE_UP_RETURN);
     }
 
     public void setState (IntakeState state) {
@@ -84,4 +87,29 @@ public class Intake {
     public void setStingerPosition(double targetStingerPositionUseConfig) {
         stinger.setPosition(targetStingerPositionUseConfig);
     }
+
+    public void stingerUp() {
+        setStingerPosition(Config.stingerUpPosition);
+    }
+
+    public void stingerDown() {
+        setStingerPosition(Config.stingerDownPosition);
+    }
+
+    public double getStingerPosition() {
+        return stinger.getPosition();
+    }
+
+    public void dropIntake() {
+        intakeDrop.setPosition(Config.INTAKE_DOWN);
+    }
+
+    public void raiseIntake() {
+        intakeDrop.setPosition(Config.INTAKE_UP_RETURN);
+    }
+
+    public double getIntakeDropPosition() {
+        return intakeDrop.getPosition();
+    }
+
 }

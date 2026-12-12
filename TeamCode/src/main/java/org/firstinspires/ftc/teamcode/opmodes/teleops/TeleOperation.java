@@ -93,6 +93,7 @@ public class TeleOperation extends LinearOpMode {
                 intake.setStingerPosition(Config.stingerDownPosition);
             } else {
                 intake.setStingerPosition(Config.stingerUpPosition);
+                // intake.setIntakeDropPosition(Config.INTAKE_UP_RETURN);
             }
 
             //SHOOTER

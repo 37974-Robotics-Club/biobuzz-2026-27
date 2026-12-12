@@ -13,7 +13,8 @@ public class StingerTest extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         Intake intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"),
-                hardwareMap.get(Servo.class, "stinger"));
+                hardwareMap.get(Servo.class, "stinger"),
+                hardwareMap.get(Servo.class, "intakeDrop"));
 
         waitForStart();
 

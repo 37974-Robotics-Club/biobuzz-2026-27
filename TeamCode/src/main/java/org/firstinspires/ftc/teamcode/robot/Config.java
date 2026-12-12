@@ -12,6 +12,7 @@ public class Config {
 
     public static double stingerDownPosition = 0.97;
     public static double stingerUpPosition = 0.6;
-    public static double stingerIntakeDrop = 0.75;
 
+    public static double INTAKE_DOWN = 1;
+    public static double INTAKE_UP_RETURN = 0;
 }
