@@ -44,9 +44,7 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     private Command lowerIntake() {
         return sequential(
                 instant(() -> intake.setState(Intake.IntakeState.IDLE)),
-                //instant(() -> intake.setStingerPosition(Config.stingerIntakeDrop)),
-                waitMs(400),
-                instant(() -> intake.setStingerPosition(Config.stingerUpPosition))
+                instant(() -> intake.dropIntake())
         );
     }
 
@@ -84,8 +82,8 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                lowerIntake(),
                 follow(follower, shootPrepare()),
+                lowerIntake(),
                 shoot(),
                 follow(follower, park())
         );
