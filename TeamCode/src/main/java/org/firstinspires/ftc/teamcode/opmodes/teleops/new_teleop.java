@@ -122,7 +122,7 @@ public class new_teleop extends LinearOpMode {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
                     filter.update(cm);
                     cm = filter.get();
-                    double hoodangle = 0.00969 * cm - 0.883;
+                    double hoodangle = 0.00969 * cm - 0.783;
                     pollenShooter.setHoodPosition(hoodangle);
                 }
 
@@ -136,6 +136,12 @@ public class new_teleop extends LinearOpMode {
             }
             else{
                 telemetry.addData("Limelight is blind", null);
+            }
+
+            if (-gamepad2.left_stick_y > 0.2) {
+                pollenShooter.hoodUp();
+            } else if (-gamepad2.left_stick_y < -0.2) {
+                pollenShooter.hoodDown();
             }
 
 
