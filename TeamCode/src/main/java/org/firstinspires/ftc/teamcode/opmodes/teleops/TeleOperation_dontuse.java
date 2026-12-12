@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.robot.Config;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @TeleOp
-public class TeleOperation extends LinearOpMode {
+public class TeleOperation_dontuse extends LinearOpMode {
 
     boolean stingerActive = false;
     private TelemetryManager panelsTelemetry;

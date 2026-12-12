@@ -1,8 +1,7 @@
-package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Vision;
+package org.firstinspires.ftc.teamcode.opmodes.teleops;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -11,15 +10,13 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.MakeTheShooterGreatAgain;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
-import org.firstinspires.ftc.teamcode.robot.Config;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.controllers.MovingAverageFilter;
 
 @TeleOp
-public class TeleopLimelight extends LinearOpMode {
+public class Teleop_Blue extends LinearOpMode {
 
     private Limelight3A limelight;
     private IMU imu;
@@ -35,8 +32,6 @@ public class TeleopLimelight extends LinearOpMode {
 
         MovingAverageFilter filter = new MovingAverageFilter(10);
 
-        MakeTheShooterGreatAgain greaterShooter = new MakeTheShooterGreatAgain();
-
         boolean PSwasReady = false;
         boolean wasShooterReady = false;
         boolean isShooterReady = pollenShooter.isReady();
@@ -46,7 +41,7 @@ public class TeleopLimelight extends LinearOpMode {
 
         //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.pipelineSwitch(0); // red alliance
+        limelight.pipelineSwitch(1); // blue alliance
 
         waitForStart();
 
@@ -121,17 +116,8 @@ public class TeleopLimelight extends LinearOpMode {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
                     filter.update(cm);
                     cm = filter.get();
-                    double[] hoodAndVelocity = greaterShooter.prepareToShoot(cm);
-
-                    pollenShooter.setHoodPosition(hoodAndVelocity[0]);
-
-                    if (gamepad2.cross) {
-                        pollenShooter.setTargetVelocity(hoodAndVelocity[1]);
-                    } else {
-                        pollenShooter.setTargetVelocity(0);
-                    }
-
-
+                    double hoodangle = 0.00969 * cm - 0.683;
+                    pollenShooter.setHoodPosition(hoodangle);
                 }
 
                 tx = llresult.getTx();
@@ -156,12 +142,12 @@ public class TeleopLimelight extends LinearOpMode {
             }
 
             //SHOOTER
-//            double targetVelocity = 2500 + 15 * Math.max(0, cm - 160);
-//            if (gamepad2.cross) {
-//                pollenShooter.setTargetVelocity(targetVelocity);
-//            } else {
-//                pollenShooter.setTargetVelocity(0);
-//            }
+            double targetVelocity = 2500 + 15 * Math.max(0, cm - 160);
+            if (gamepad2.cross) {
+                pollenShooter.setTargetVelocity(targetVelocity);
+            } else {
+                pollenShooter.setTargetVelocity(0);
+            }
             boolean PSisReady = pollenShooter.isReady();
             if (gamepad2.dpad_down && pollenShooter.getCurrentVelocity() <= 10) {
                 pollenShooter.setTargetVelocity(-50);
@@ -190,10 +176,10 @@ public class TeleopLimelight extends LinearOpMode {
 //                        turretAdjustment /= derivative;
 //                    }
 
-                    if (turretAdjustment > 0.1) {
-                        turretAdjustment = 0.1;
-                    } else if (turretAdjustment < -0.1) {
-                        turretAdjustment = -0.1;
+                    if (turretAdjustment > 0.15) {
+                        turretAdjustment = 0.15;
+                    } else if (turretAdjustment < -0.15) {
+                        turretAdjustment = -0.15;
                     }
                 } else { //go to 1.65v
                     double voltage = pollenShooter.getVoltage();
