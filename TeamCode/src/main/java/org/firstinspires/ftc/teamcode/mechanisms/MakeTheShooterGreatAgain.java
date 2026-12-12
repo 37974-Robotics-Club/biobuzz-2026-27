@@ -14,12 +14,14 @@ public class MakeTheShooterGreatAgain {
         int i = 0;
         while(i< distanceLookUp.length && distanceLookUp[i+1] < actualDistance) i++;
         // t is the distance between the two points to enable interpolation
-        double t = (actualDistance - distanceLookUp[i]) / (distanceLookUp[i+1] - distanceLookUp[i]);
-        // h is for calculated hood angle
-        double h = hoodAngleLookUp[i] + t*(hoodAngleLookUp[i+1] - hoodAngleLookUp[i]);
-        // v is for calculated flywheel velocity
-        double v = velLookUp[i] + t*(velLookUp[i+1] - velLookUp[i]);
-
-        return new double[] {h, v};
+        if (i < distanceLookUp.length +1) {
+            double t = (actualDistance - distanceLookUp[i]) / (distanceLookUp[i + 1] - distanceLookUp[i]);
+            // h is for calculated hood angle
+            double h = hoodAngleLookUp[i] + t * (hoodAngleLookUp[i + 1] - hoodAngleLookUp[i]);
+            // v is for calculated flywheel velocity
+            double v = velLookUp[i] + t * (velLookUp[i + 1] - velLookUp[i]);
+            return new double[] {h, v};
+        }
+        return new  double[] {0.9, 2500};
     }
  }

@@ -38,7 +38,7 @@ public class Teleop_Blue extends LinearOpMode {
         boolean PSwasReady = false;
         boolean wasShooterReady = false;
         boolean isShooterReady = pollenShooter.isReady();
-        boolean autoaim_allowed = false;
+        boolean autoaim_allowed = true;
         int autoaim_proportional = 30; //higher numbers are less aggressive
         double derivative = 2.5; //implemintation of derivitave is questionable at best for now
 
@@ -122,7 +122,6 @@ public class Teleop_Blue extends LinearOpMode {
                     double[] hoodAndVelocity = greaterShooter.prepareToShoot(cm);
 
                     pollenShooter.setHoodPosition(hoodAndVelocity[0]);
-
                     if (gamepad2.cross) {
                         pollenShooter.setTargetVelocity(hoodAndVelocity[1]);
                     } else {
@@ -141,16 +140,31 @@ public class Teleop_Blue extends LinearOpMode {
                 gamepad2.rumbleBlips(2);
             } else if (! autoaim_allowed) {
                 telemetry.addData("Autoaim disabled", null);
+                if (gamepad2.cross) {
+                    pollenShooter.setTargetVelocity(2500);
+                } else {
+                    pollenShooter.setTargetVelocity(0);
+                }
+                if (gamepad2.left_stick_y > 0.2) {
+                    pollenShooter.hoodDown();
+                } else if (gamepad2.left_stick_y < -0.2) {
+                    pollenShooter.hoodUp();
+                }
             }
             else {
                 telemetry.addData("Limelight is blind", null);
-            }
 
-            //HOOD
-            if (gamepad2.left_stick_y > 0.2) {
-                pollenShooter.hoodDown();
-            } else if (gamepad2.left_stick_y < -0.2) {
-                pollenShooter.hoodUp();
+                if (gamepad2.left_stick_y > 0.2) {
+                    pollenShooter.hoodDown();
+                } else if (gamepad2.left_stick_y < -0.2) {
+                    pollenShooter.hoodUp();
+                }
+
+                if (gamepad2.cross) {
+                    pollenShooter.setTargetVelocity(2500);
+                } else {
+                    pollenShooter.setTargetVelocity(0);
+                }
             }
 
             //SHOOTER
@@ -160,6 +174,8 @@ public class Teleop_Blue extends LinearOpMode {
 //            } else {
 //                pollenShooter.setTargetVelocity(0);
 //            }
+
+
             boolean PSisReady = pollenShooter.isReady();
             if (gamepad2.dpad_down && pollenShooter.getCurrentVelocity() <= 10) {
                 pollenShooter.setTargetVelocity(-50);
@@ -188,10 +204,10 @@ public class Teleop_Blue extends LinearOpMode {
 //                        turretAdjustment /= derivative;
 //                    }
 
-                    if (turretAdjustment > 0.15) {
-                        turretAdjustment = 0.15;
-                    } else if (turretAdjustment < -0.15) {
-                        turretAdjustment = -0.15;
+                    if (turretAdjustment > 0.1) {
+                        turretAdjustment = 0.1;
+                    } else if (turretAdjustment < -0.1) {
+                        turretAdjustment = -0.1;
                     }
                 } else { //go to 1.65v
                     double voltage = pollenShooter.getVoltage();

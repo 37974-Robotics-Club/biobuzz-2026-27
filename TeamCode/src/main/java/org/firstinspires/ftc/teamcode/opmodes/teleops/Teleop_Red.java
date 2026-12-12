@@ -38,7 +38,7 @@ public class Teleop_Red extends LinearOpMode {
         boolean PSwasReady = false;
         boolean wasShooterReady = false;
         boolean isShooterReady = pollenShooter.isReady();
-        boolean autoaim_allowed = false;
+        boolean autoaim_allowed = true;
         int autoaim_proportional = 30; //higher numbers are less aggressive
         double derivative = 2.5; //implemintation of derivitave is questionable at best for now
 
@@ -140,6 +140,16 @@ public class Teleop_Red extends LinearOpMode {
                 gamepad2.rumbleBlips(2);
             } else if (! autoaim_allowed) {
                 telemetry.addData("Autoaim disabled", null);
+                if (gamepad2.cross) {
+                    pollenShooter.setTargetVelocity(2500);
+                } else {
+                    pollenShooter.setTargetVelocity(0);
+                }
+                if (gamepad2.left_stick_y > 0.2) {
+                    pollenShooter.hoodDown();
+                } else if (gamepad2.left_stick_y < -0.2) {
+                    pollenShooter.hoodUp();
+                }
             }
             else {
                 telemetry.addData("Limelight is blind", null);
