@@ -151,6 +151,9 @@ public class TeleopLimelight extends LinearOpMode {
                 pollenShooter.setTargetVelocity(0);
             }
             boolean PSisReady = pollenShooter.isReady();
+            if (gamepad2.dpad_down && pollenShooter.getCurrentVelocity() <= 10) {
+                pollenShooter.setTargetVelocity(-50);
+            }
 
             //TURRET
             if (gamepad2.dpad_up){
