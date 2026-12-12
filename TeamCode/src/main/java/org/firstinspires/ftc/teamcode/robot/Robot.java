@@ -33,7 +33,7 @@ public class Robot {
 
         pusher = new Pusher(hardware.pusher);
 
-        intake = new Intake(hardware.intake, hardware.stinger);
+        intake = new Intake(hardware.intake, hardware.stinger, hardware.intakeDrop);
 
         pollenShooter = new Shooter(
                 hardware.pollenFlywheel,

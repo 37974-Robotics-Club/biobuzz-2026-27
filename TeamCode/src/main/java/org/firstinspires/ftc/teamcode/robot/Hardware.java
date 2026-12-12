@@ -30,7 +30,8 @@ public class Hardware {
     public DcMotorEx pusher;
     public DcMotorEx intake;
     public Servo stinger;
-  
+    public CRServo intakeDrop;
+
     public IMU imu;
     public Limelight3A limelight;
   
@@ -49,6 +50,7 @@ public class Hardware {
         pusher = hardwareMap.get(DcMotorEx.class, "pusher");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         stinger = hardwareMap.get(Servo.class, "stinger");
+        intakeDrop = hardwareMap.get(CRServo.class, "intakeDrop");
 
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -60,6 +62,7 @@ public class Hardware {
         pollenTurret.setDirection(CRServo.Direction.FORWARD);
         pusher.setDirection(DcMotorSimple.Direction.FORWARD);
         intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        intakeDrop.setDirection(CRServo.Direction.FORWARD);
 
 
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

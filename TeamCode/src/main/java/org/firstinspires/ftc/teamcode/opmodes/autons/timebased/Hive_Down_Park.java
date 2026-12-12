@@ -25,7 +25,7 @@ public class Hive_Down_Park extends LinearOpMode {
             return;
         }
         intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerIntakeDrop);
+        intake.dropIntake();
         sleep(400);
         intake.setStingerPosition(Config.stingerUpPosition);
         robot.drivetrain.robotCentricDrive(0, 0.5, 0);

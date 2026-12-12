@@ -44,7 +44,7 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     private Command lowerIntake() {
         return sequential(
                 instant(() -> intake.setState(Intake.IntakeState.IDLE)),
-                instant(() -> intake.setStingerPosition(Config.stingerIntakeDrop)),
+                instant(() -> intake.dropIntake()),
                 waitMs(400),
                 instant(() -> intake.setStingerPosition(Config.stingerUpPosition))
         );
