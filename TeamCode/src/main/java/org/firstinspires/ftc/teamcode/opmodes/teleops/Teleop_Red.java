@@ -1,8 +1,7 @@
-package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Vision;
+package org.firstinspires.ftc.teamcode.opmodes.teleops;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -13,12 +12,11 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
-import org.firstinspires.ftc.teamcode.robot.Config;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.controllers.MovingAverageFilter;
 
 @TeleOp
-public class TeleopLimelight extends LinearOpMode {
+public class Teleop_Red extends LinearOpMode {
 
     private Limelight3A limelight;
     private IMU imu;
