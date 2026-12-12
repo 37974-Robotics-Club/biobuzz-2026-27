@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class MakeTheShooterGreatAgain {
     private double[] distanceLookUp = new double[] {110, 118, 130, 140, 150, 160, 170};
     private double[] hoodAngleLookUp = new double[] {0.25, 0.25, 0.3, 0.45, 0.6, 0.65, 0.8};

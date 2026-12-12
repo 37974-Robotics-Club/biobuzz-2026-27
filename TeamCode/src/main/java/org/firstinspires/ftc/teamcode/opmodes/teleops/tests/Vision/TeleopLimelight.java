@@ -190,10 +190,10 @@ public class TeleopLimelight extends LinearOpMode {
 //                        turretAdjustment /= derivative;
 //                    }
 
-                    if (turretAdjustment > 0.15) {
-                        turretAdjustment = 0.15;
-                    } else if (turretAdjustment < -0.15) {
-                        turretAdjustment = -0.15;
+                    if (turretAdjustment > 0.1) {
+                        turretAdjustment = 0.1;
+                    } else if (turretAdjustment < -0.1) {
+                        turretAdjustment = -0.1;
                     }
                 } else { //go to 1.65v
                     double voltage = pollenShooter.getVoltage();
