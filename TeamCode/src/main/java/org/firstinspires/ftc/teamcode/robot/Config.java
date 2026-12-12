@@ -10,9 +10,12 @@ public class Config {
     public static double FLYWHEEL_TPR = 28;
 
 
-    public static double stingerDownPosition = 0.97;
+    public static double stingerDownPosition = 0.5;
     public static double stingerUpPosition = 0.6;
 
     public static double INTAKE_DOWN = 1;
     public static double INTAKE_UP_RETURN = 0;
+
+    public static double INTAKE_DROP_POWER = 1.0;
+    public static double INTAKE_DROP_TIME_MS = 400;
 }

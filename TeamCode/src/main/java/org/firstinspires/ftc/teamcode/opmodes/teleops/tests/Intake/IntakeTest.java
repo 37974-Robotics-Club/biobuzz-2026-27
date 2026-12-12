@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Intake;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -14,7 +15,7 @@ public class IntakeTest extends LinearOpMode {
 
         Intake intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"),
                 hardwareMap.get(Servo.class, "stinger"),
-                hardwareMap.get(Servo.class, "intakeDrop"));
+                hardwareMap.get(CRServo.class, "intakeDrop"));
 
         waitForStart();
 
