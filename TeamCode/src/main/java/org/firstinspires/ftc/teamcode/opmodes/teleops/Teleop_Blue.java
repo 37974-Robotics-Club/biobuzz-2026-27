@@ -10,6 +10,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.MakeTheShooterGreatAgain;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.robot.Robot;
@@ -31,6 +32,8 @@ public class Teleop_Blue extends LinearOpMode {
         Shooter pollenShooter = robot.pollenShooter;
 
         MovingAverageFilter filter = new MovingAverageFilter(10);
+
+        MakeTheShooterGreatAgain greaterShooter = new MakeTheShooterGreatAgain();
 
         boolean PSwasReady = false;
         boolean wasShooterReady = false;
@@ -116,8 +119,17 @@ public class Teleop_Blue extends LinearOpMode {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
                     filter.update(cm);
                     cm = filter.get();
-                    double hoodangle = 0.00969 * cm - 0.683;
-                    pollenShooter.setHoodPosition(hoodangle);
+                    double[] hoodAndVelocity = greaterShooter.prepareToShoot(cm);
+
+                    pollenShooter.setHoodPosition(hoodAndVelocity[0]);
+
+                    if (gamepad2.cross) {
+                        pollenShooter.setTargetVelocity(hoodAndVelocity[1]);
+                    } else {
+                        pollenShooter.setTargetVelocity(0);
+                    }
+
+
                 }
 
                 tx = llresult.getTx();
@@ -142,12 +154,12 @@ public class Teleop_Blue extends LinearOpMode {
             }
 
             //SHOOTER
-            double targetVelocity = 2500 + 15 * Math.max(0, cm - 160);
-            if (gamepad2.cross) {
-                pollenShooter.setTargetVelocity(targetVelocity);
-            } else {
-                pollenShooter.setTargetVelocity(0);
-            }
+//            double targetVelocity = 2500 + 15 * Math.max(0, cm - 160);
+//            if (gamepad2.cross) {
+//                pollenShooter.setTargetVelocity(targetVelocity);
+//            } else {
+//                pollenShooter.setTargetVelocity(0);
+//            }
             boolean PSisReady = pollenShooter.isReady();
             if (gamepad2.dpad_down && pollenShooter.getCurrentVelocity() <= 10) {
                 pollenShooter.setTargetVelocity(-50);

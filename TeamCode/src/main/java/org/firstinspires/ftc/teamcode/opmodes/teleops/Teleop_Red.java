@@ -122,7 +122,6 @@ public class Teleop_Red extends LinearOpMode {
                     double[] hoodAndVelocity = greaterShooter.prepareToShoot(cm);
 
                     pollenShooter.setHoodPosition(hoodAndVelocity[0]);
-
                     if (gamepad2.cross) {
                         pollenShooter.setTargetVelocity(hoodAndVelocity[1]);
                     } else {
@@ -144,13 +143,18 @@ public class Teleop_Red extends LinearOpMode {
             }
             else {
                 telemetry.addData("Limelight is blind", null);
-            }
 
-            //HOOD
-            if (gamepad2.left_stick_y > 0.2) {
-                pollenShooter.hoodDown();
-            } else if (gamepad2.left_stick_y < -0.2) {
-                pollenShooter.hoodUp();
+                if (gamepad2.left_stick_y > 0.2) {
+                    pollenShooter.hoodDown();
+                } else if (gamepad2.left_stick_y < -0.2) {
+                    pollenShooter.hoodUp();
+                }
+
+                if (gamepad2.cross) {
+                    pollenShooter.setTargetVelocity(2500);
+                } else {
+                    pollenShooter.setTargetVelocity(0);
+                }
             }
 
             //SHOOTER
@@ -160,6 +164,8 @@ public class Teleop_Red extends LinearOpMode {
 //            } else {
 //                pollenShooter.setTargetVelocity(0);
 //            }
+
+
             boolean PSisReady = pollenShooter.isReady();
             if (gamepad2.dpad_down && pollenShooter.getCurrentVelocity() <= 10) {
                 pollenShooter.setTargetVelocity(-50);
