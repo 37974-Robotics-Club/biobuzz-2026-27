@@ -2,10 +2,12 @@ package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Intake;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.robot.Config;
 
 @TeleOp(group = "tests")
 public class StingerTest extends LinearOpMode {
@@ -13,7 +15,10 @@ public class StingerTest extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         Intake intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"),
-                hardwareMap.get(Servo.class, "stinger"));
+                hardwareMap.get(Servo.class, "stinger"),
+                hardwareMap.get(CRServo.class, "intakeDrop"));
+
+        intake.setStingerPosition(Config.stingerUpPosition);
 
         waitForStart();
 
@@ -22,8 +27,7 @@ public class StingerTest extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-//            if (gamepad1.left_bumper) intake.setManualStingerPosition(0.5);
-//            if (gamepad1.right_bumper) intake.setManualStingerPosition(1);
+            intake.setStingerPosition(Config.stingerDownPosition);
 
 
         }

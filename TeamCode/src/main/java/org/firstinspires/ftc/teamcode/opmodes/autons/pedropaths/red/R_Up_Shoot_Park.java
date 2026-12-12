@@ -36,7 +36,7 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(55.0227, 8.1912, 270);
-    private final Pose shootPrepare = poseFactory.of(40.0487, 27.5167, 240);
+    private final Pose shootPrepare = poseFactory.of(42.0487, 18.5167, 240);
     private final Pose parkStart = poseFactory.of(42.0487, 18.5167, 240);
     private final Pose park = poseFactory.of(15.0053, 90.4735, 270);
     private final Pose parkControl1 = poseFactory.of(20.8134, 37.7483, 0);
@@ -44,9 +44,7 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     private Command lowerIntake() {
         return sequential(
                 instant(() -> intake.setState(Intake.IntakeState.IDLE)),
-                instant(() -> intake.setStingerPosition(Config.stingerIntakeDrop)),
-                waitMs(400),
-                instant(() -> intake.setStingerPosition(Config.stingerUpPosition))
+                instant(() -> intake.dropIntake())
         );
     }
 
@@ -56,20 +54,19 @@ public class R_Up_Shoot_Park extends LinearOpMode {
                 //prepare for shot
                 instant(() -> {
                     pollenShooter.setHoodPosition(0.6);
-                    pollenShooter.setTargetVelocity(2400);
+                    pollenShooter.setTargetVelocity(2430);
                 }),
 
                 //wait to spin up
-                waitMs(1100),
+                waitMs(900),
 
                 // feed
                 instant(() -> {
-                    pusher.setPusherPower(0.6);
-                    intake.setManualIntakePower(0.4);
+                    pusher.setPusherPower(0.7);
+                    intake.setManualIntakePower(0.75);
                 }),
 
-                waitMs(5600),
-
+                waitMs(5700),
 
                 // stop all
                 instant(() -> {
@@ -85,8 +82,8 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                lowerIntake(),
                 follow(follower, shootPrepare()),
+                lowerIntake(),
                 shoot(),
                 follow(follower, park())
         );

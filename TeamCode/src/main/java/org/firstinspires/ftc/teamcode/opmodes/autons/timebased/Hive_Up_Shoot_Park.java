@@ -32,7 +32,7 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
         }
 
         intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerIntakeDrop); // move stinger to bring intake down with it
+        intake.dropIntake(); // move stinger and intakeDrop to bring intake down
         sleep(400);
         intake.setStingerPosition(Config.stingerUpPosition); //brin gsitnger back up
         pollenShooter.setHoodPosition(0.78); // prepare hood

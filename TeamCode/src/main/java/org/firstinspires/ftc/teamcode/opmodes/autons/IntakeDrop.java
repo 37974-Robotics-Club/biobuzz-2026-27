@@ -26,8 +26,7 @@ public class IntakeDrop extends LinearOpMode {
         }
 
         intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerIntakeDrop);
+        intake.dropIntake();
         sleep(400);
-        intake.setStingerPosition(Config.stingerUpPosition);
     }
 }
