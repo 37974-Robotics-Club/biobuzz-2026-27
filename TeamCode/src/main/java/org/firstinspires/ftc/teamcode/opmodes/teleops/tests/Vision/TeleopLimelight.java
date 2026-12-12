@@ -36,7 +36,7 @@ public class TeleopLimelight extends LinearOpMode {
         boolean PSwasReady = false;
         boolean wasShooterReady = false;
         boolean isShooterReady = pollenShooter.isReady();
-        boolean autoaim_allowed = true;
+        boolean autoaim_allowed = false;
         int autoaim_proportional = 30; //higher numbers are less aggressive
         double derivative = 2.5; //implemintation of derivitave is questionable at best for now
 
@@ -131,6 +131,15 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("Limelight is blind", null);
             }
 
+//            double hoodangle = 0.00969 * cm - 0.883;
+//            pollenShooter.setHoodPosition(hoodangle);
+            //HOOD
+            if (gamepad2.left_stick_y > 0.2) {
+                pollenShooter.hoodUp();
+            } else if (gamepad2.left_stick_y < -0.2) {
+                pollenShooter.hoodDown();
+            }
+
             //SHOOTER
             double targetVelocity = 2400 + 15 * Math.max(0, cm - 160);
             if (gamepad2.cross) {
@@ -153,9 +162,9 @@ public class TeleopLimelight extends LinearOpMode {
             } else {
                 if (! snap_to_center) {
                     //full autoaim, if autoaim is off tx will just be 0
-                    if (tx < -1) {
+                    if (tx < -3) {
                         turretAdjustment = tx / autoaim_proportional;
-                    } else if (tx > 1) {
+                    } else if (tx > 3) {
                         turretAdjustment = tx / autoaim_proportional;
                     }
                     //temu version of the derivative variable for testing
