@@ -116,7 +116,7 @@ public class TeleopLimelight extends LinearOpMode {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
                     filter.update(cm);
                     cm = filter.get();
-                    double hoodangle = 0.00969 * cm - 0.883;
+                    double hoodangle = 0.00969 * cm - 0.683;
                     pollenShooter.setHoodPosition(hoodangle);
                 }
 
@@ -127,22 +127,22 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("cm", cm);
                 gamepad1.rumbleBlips(2); //mikko gets rumble
                 gamepad2.rumbleBlips(2);
+            } else if (! autoaim_allowed) {
+                telemetry.addData("Autoaim disabled", null);
             }
-            else{
+            else {
                 telemetry.addData("Limelight is blind", null);
             }
 
-//            double hoodangle = 0.00969 * cm - 0.883;
-//            pollenShooter.setHoodPosition(hoodangle);
             //HOOD
             if (gamepad2.left_stick_y > 0.2) {
-                pollenShooter.hoodUp();
-            } else if (gamepad2.left_stick_y < -0.2) {
                 pollenShooter.hoodDown();
+            } else if (gamepad2.left_stick_y < -0.2) {
+                pollenShooter.hoodUp();
             }
 
             //SHOOTER
-            double targetVelocity = 2400 + 15 * Math.max(0, cm - 160);
+            double targetVelocity = 2500 + 15 * Math.max(0, cm - 160);
             if (gamepad2.cross) {
                 pollenShooter.setTargetVelocity(targetVelocity);
             } else {
@@ -169,8 +169,14 @@ public class TeleopLimelight extends LinearOpMode {
                         turretAdjustment = tx / autoaim_proportional;
                     }
                     //temu version of the derivative variable for testing
-                    if (Math.abs(tx) < 7) {
-                        turretAdjustment /= derivative;
+//                    if (Math.abs(tx) < 7) {
+//                        turretAdjustment /= derivative;
+//                    }
+
+                    if (turretAdjustment > 0.15) {
+                        turretAdjustment = 0.15;
+                    } else if (turretAdjustment < -0.15) {
+                        turretAdjustment = -0.15;
                     }
                 } else { //go to 1.65v
                     double voltage = pollenShooter.getVoltage();
