@@ -22,7 +22,8 @@ public class Intake {
     public enum IntakeState {
         IDLE,
         INTAKE,
-        OUTTAKE
+        OUTTAKE,
+        SLOW
     }
 
     private IntakeState currentState = IntakeState.IDLE;
@@ -51,6 +52,10 @@ public class Intake {
 
             case OUTTAKE:
                 intakeTargetPower = -0.8;
+                break;
+
+            case SLOW:
+                intakeTargetPower = 0.5;
                 break;
         }
     }

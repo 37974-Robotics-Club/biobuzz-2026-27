@@ -87,6 +87,8 @@ public class TeleopLimelight extends LinearOpMode {
                 intake.setState(Intake.IntakeState.INTAKE);
             } else if (gamepad1.left_trigger > 0.25 || gamepad2.left_trigger > 0.25) {
                 intake.setState(Intake.IntakeState.OUTTAKE);
+            } else if (gamepad2.right_trigger > 0.25 && gamepad2.crossWasPressed()) {
+                intake.setState(Intake.IntakeState.SLOW);
             } else {
                 intake.setState(Intake.IntakeState.IDLE);
             }
