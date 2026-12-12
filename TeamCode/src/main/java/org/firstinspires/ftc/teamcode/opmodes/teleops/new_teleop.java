@@ -92,7 +92,7 @@ public class new_teleop extends LinearOpMode {
 
             //SHOOTER
             if (gamepad2.cross) {
-                pollenShooter.setTargetVelocity(2600);
+                pollenShooter.setTargetVelocity(2500);
             } else {
                 pollenShooter.setTargetVelocity(0);
             }
@@ -122,7 +122,7 @@ public class new_teleop extends LinearOpMode {
                     cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
                     filter.update(cm);
                     cm = filter.get();
-                    double hoodangle = 0.00969 * cm - 0.683;
+                    double hoodangle = 0.00969 * cm - 0.783;
                     pollenShooter.setHoodPosition(hoodangle);
                 }
 
@@ -136,6 +136,12 @@ public class new_teleop extends LinearOpMode {
             }
             else{
                 telemetry.addData("Limelight is blind", null);
+            }
+
+            if (-gamepad2.left_stick_y > 0.2) {
+                pollenShooter.hoodUp();
+            } else if (-gamepad2.left_stick_y < -0.2) {
+                pollenShooter.hoodDown();
             }
 
 
@@ -158,14 +164,8 @@ public class new_teleop extends LinearOpMode {
                         turretAdjustment = tx / autoaim_proportional;
                     }
                     //temu version of the derivative variable for testing
-//                    if (Math.abs(tx) < 7) {
-//                        turretAdjustment /= derivative;
-//                    }
-
-                    if (turretAdjustment > 0.1) {
-                        turretAdjustment = 0.1;
-                    } else if (turretAdjustment < -0.1) {
-                        turretAdjustment = -0.1;
+                    if (Math.abs(tx) < 7) {
+                        turretAdjustment /= derivative;
                     }
                 } else { //go to 1.65v
                     double voltage = pollenShooter.getVoltage();
