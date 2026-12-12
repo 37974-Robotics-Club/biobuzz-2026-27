@@ -143,7 +143,7 @@ public class Shooter {
         if (power > 0) {
             if (voltage > 2.7 && voltage < 2.9) { //slow down before hitting limit
                 turret.setPower(power/2);
-            } else if (voltage < 2.9){ //go normally if not hitting limit
+            } else if (voltage < 2.7){ //go normally if not hitting limit
                 turret.setPower(power);
             } else { //limit
                 turret.setPower(0);
@@ -155,9 +155,9 @@ public class Shooter {
                 }
             }
         } else {
-            if (voltage > 0.4 && voltage < 0.6) {
+            if (voltage > 0.6 && voltage < 0.8) {
                 turret.setPower(power/2);
-            } else if (voltage > 0.4){
+            } else if (voltage > 0.6){
                 turret.setPower(power);
             } else {
                 turret.setPower(0);
