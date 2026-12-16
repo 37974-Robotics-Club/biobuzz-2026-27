@@ -21,18 +21,18 @@ public class IntakeTest extends LinearOpMode {
 
         if (isStopRequested()) return;
 
-        intake.setState(Intake.IntakeState.IDLE);
+        intake.stop();
 
         while (opModeIsActive()) {
             if (gamepad1.circle) {
-                intake.setState(Intake.IntakeState.INTAKE);
+                intake.in();
 
             } else if (gamepad1.square) {
-                intake.setState(Intake.IntakeState.OUTTAKE);
+                intake.out();
             } else {
-                intake.setState(Intake.IntakeState.IDLE);
+                intake.stop();
             }
-            telemetry.addData("State", intake.getState());
+
             telemetry.addData("Gamepad 1 square", gamepad1.square);
             telemetry.addData("Gamepad 1 circle", gamepad1.circle);
             telemetry.update();

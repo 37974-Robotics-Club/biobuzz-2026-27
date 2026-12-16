@@ -43,7 +43,7 @@ public class R_Up_Shoot_Park extends LinearOpMode {
 
     private Command lowerIntake() {
         return sequential(
-                instant(() -> intake.setState(Intake.IntakeState.IDLE)),
+                instant(() -> intake.stop()),
                 instant(() -> intake.dropIntake())
         );
     }
@@ -95,7 +95,7 @@ public class R_Up_Shoot_Park extends LinearOpMode {
         intake = robot.intake;
         pollenShooter = robot.pollenShooter;
         pusher = robot.pusher;
-        intake.setState(Intake.IntakeState.IDLE);
+        intake.stop();
         intake.setStingerPosition(Config.stingerUpPosition);
 
         Scheduler.reset();

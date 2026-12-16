@@ -20,7 +20,7 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
         Shooter pollenShooter = robot.pollenShooter;
         Pusher pusher = robot.pusher;
 
-        intake.setState(Intake.IntakeState.IDLE);
+        intake.stop();
         intake.setStingerPosition(Config.stingerUpPosition);
 
 
@@ -31,7 +31,7 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
             return;
         }
 
-        intake.setState(Intake.IntakeState.IDLE);
+        intake.stop();
         intake.dropIntake(); // move stinger and intakeDrop to bring intake down
         sleep(400);
         intake.setStingerPosition(Config.stingerUpPosition); //brin gsitnger back up

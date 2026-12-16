@@ -85,13 +85,13 @@ public class Teleop_Blue extends LinearOpMode {
 
             //INTAKE
             if (gamepad1.right_trigger > 0.25 || gamepad2.right_trigger > 0.25) {
-                intake.setState(Intake.IntakeState.INTAKE);
+                intake.in();
             } else if (gamepad1.left_trigger > 0.25 || gamepad2.left_trigger > 0.25) {
-                intake.setState(Intake.IntakeState.OUTTAKE);
+                intake.out();
             } else if (gamepad2.right_trigger > 0.25 && gamepad2.crossWasPressed()) {
-                intake.setState(Intake.IntakeState.SLOW);
+                intake.slowIn();
             } else {
-                intake.setState(Intake.IntakeState.IDLE);
+                intake.stop();
             }
 
 
@@ -233,8 +233,6 @@ public class Teleop_Blue extends LinearOpMode {
                 gamepad2.rumbleBlips(2);
             }
             wasShooterReady = isShooterReady;
-
-            intake.update();
 
             telemetry.addData("Heading", robot.hardware.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
             telemetry.addData("Drive, Strafe", "P1 left stick");

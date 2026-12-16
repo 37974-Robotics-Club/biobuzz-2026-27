@@ -16,7 +16,7 @@ public class Hive_Down_Park extends LinearOpMode {
         Robot robot = new Robot(hardwareMap);
         Intake intake = robot.intake;
 
-        intake.setState(Intake.IntakeState.IDLE);
+        intake.stop();
         intake.setStingerPosition(Config.stingerUpPosition);
 
         waitForStart();
@@ -24,7 +24,7 @@ public class Hive_Down_Park extends LinearOpMode {
         if (isStopRequested()) {
             return;
         }
-        intake.setState(Intake.IntakeState.IDLE);
+        intake.stop();
         intake.dropIntake();
         sleep(400);
         intake.setStingerPosition(Config.stingerUpPosition);

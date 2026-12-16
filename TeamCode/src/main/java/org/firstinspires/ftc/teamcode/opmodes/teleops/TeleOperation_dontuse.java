@@ -134,9 +134,6 @@ public class TeleOperation_dontuse extends LinearOpMode {
             }
             wasShooterReady = isShooterReady;
 
-
-            intake.update();
-
             panelsTelemetry.addData("Hood Position", pollenShooter.getHoodPosition());
             panelsTelemetry.addData("Vel", pollenShooter.getCurrentVelocity());
             panelsTelemetry.addData("RPM", pollenShooter.getFlywheelRPM());
