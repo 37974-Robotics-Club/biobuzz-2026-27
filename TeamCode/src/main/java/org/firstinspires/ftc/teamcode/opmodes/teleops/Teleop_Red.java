@@ -84,12 +84,12 @@ public class Teleop_Red extends LinearOpMode {
             }
 
             //INTAKE
-            if (gamepad1.right_trigger > 0.25 || gamepad2.right_trigger > 0.25) {
+            if (gamepad2.right_trigger > 0.25 && gamepad2.crossWasPressed()) {
+                intake.slowIn();
+            } else if (gamepad1.right_trigger > 0.25 || gamepad2.right_trigger > 0.25) {
                 intake.in();
             } else if (gamepad1.left_trigger > 0.25 || gamepad2.left_trigger > 0.25) {
                 intake.out();
-            } else if (gamepad2.right_trigger > 0.25 && gamepad2.crossWasPressed()) {
-                intake.slowIn();
             } else {
                 intake.stop();
             }
