@@ -40,12 +40,11 @@ android {
 
 repositories {
     maven {
-        url = "https://repo.dairy.foundation/releases"
     }
 }
 
 dependencies {
     implementation project(':FtcRobotController')
     implementation 'com.skeletonarmyftc.marrow:core:1.2.0'
-    implementation("com.bylazar.sloth:fullpanels:0.3.2+1.0.13")
+    implementation "com.bylazar:fullpanels:1.0.20"
 }
