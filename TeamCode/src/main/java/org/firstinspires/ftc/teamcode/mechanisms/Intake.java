@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.robot.Config;
 
-//state machines are life.
+//state machines are life... but not always
 public class Intake {
 
     private final DcMotorEx intakeMotor;
