@@ -37,6 +37,12 @@ public class Pedro_FieldCentric extends LinearOpMode {
             );
             ManualDrive.driveOrHold(follower, powers);
 
+            if (gamepad1.cross) {
+                follower.setHeading(90);
+                follower.setX(0);
+                follower.setY(0);
+            }
+
             follower.update();
 
             telemetry.addData("Pose", follower.pose());
