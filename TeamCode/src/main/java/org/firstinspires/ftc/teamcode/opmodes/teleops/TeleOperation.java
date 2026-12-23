@@ -104,7 +104,7 @@ public class TeleOperation extends LinearOpMode {
             boolean PSisReady = pollenShooter.isReady();
 
             //PUSHER
-            if (gamepad2.right_bumper && PSisReady) {
+            if (gamepad2.right_bumper /*&& PSisReady*/) {
                 pusher.setState(Pusher.PusherState.FEEDING);
             } else if (gamepad2.left_bumper) {
                 pusher.setState(Pusher.PusherState.REVERSE);
