@@ -9,6 +9,8 @@ import com.qualcomm.robotcore.hardware.CRServo;
 @TeleOp(group = "tests")
 public class TurretRotationTest extends LinearOpMode {
 
+    //stolen from online btw
+
     private static final double MAX_VOLTAGE = 3.3;
     private static final double TURRET_DEGREES_PER_CYCLE = 180.0;
 
