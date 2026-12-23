@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 
-import org.firstinspires.ftc.teamcode.robot.controllers.RTPAxon;
+import org.firstinspires.ftc.teamcode.robot.util.RTPAxon;
 
 @TeleOp(group = "tests")
 public class RTPAxon_test extends OpMode {

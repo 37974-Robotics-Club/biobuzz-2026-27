@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.MakeTheShooterGreatAgain;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.robot.Robot;
-import org.firstinspires.ftc.teamcode.robot.controllers.MovingAverageFilter;
+import org.firstinspires.ftc.teamcode.robot.util.MovingAverageFilter;
 
 @TeleOp
 public class Teleop_Red extends LinearOpMode {

@@ -1,13 +1,8 @@
 
-package org.firstinspires.ftc.teamcode.robot.controllers;
+package org.firstinspires.ftc.teamcode.robot.util;
 
 import android.annotation.SuppressLint;
 
-import com.bylazar.telemetry.PanelsTelemetry;
-import com.bylazar.telemetry.TelemetryManager;
-
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.util.ElapsedTime;
