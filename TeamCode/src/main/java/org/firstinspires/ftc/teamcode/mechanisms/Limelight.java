@@ -38,9 +38,9 @@ public class Limelight {
         }
     }
 
-    public void pipelineSwitch(int index) {
+    public void pipelineSwitch(int pipeLineID) {
         if (limelight != null) {
-            limelight.pipelineSwitch(index);
+            limelight.pipelineSwitch(pipeLineID);
         }
     }
 
@@ -106,59 +106,5 @@ public class Limelight {
 
     public Limelight3A getLimelight3A() {
         return limelight;
-    }
-
-    public void runLimelightCode(boolean autoaim_allowed) {
-        //limelight.updateRobotOrientation(orientation.getYaw());
-        LLResult  llresult = limelight.getLatestResult();
-        double cm = -1;
-        double tx = 0;
-        if (llresult != null && llresult.isValid() && autoaim_allowed){
-            telemetry.addData("Limelight is online", null);
-            Pose3D botpose = llresult.getBotpose(); //add MT2 for better accuracy but requires more setup
-            double ta = llresult.getTa();
-            if (ta > 0) {
-                cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
-            }
-            tx = llresult.getTx();
-            telemetry.addData("tx", llresult.getTx());
-            telemetry.addData("ty", llresult.getTy());
-            telemetry.addData("ta", llresult.getTa());
-            telemetry.addData("cm", cm);
-            gamepad1.rumbleBlips(2); //mikko gets rumble
-            //gamepad2.rumbleBlips(2);
-
-        }
-        else{
-            telemetry.addData("Limelight is blind", null);
-        }
-    }
-
-    public void runLimelightMT(boolean autoaim_allowed) {
-        limelight.updateRobotOrientation(robot.hardware.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
-        LLResult  llresult = limelight.getLatestResult();
-        double cm = -1;
-        double tx = 0;
-        if (llresult != null && llresult.isValid() && autoaim_allowed){
-            telemetry.addData("Limelight is online", null);
-            Pose3D botpose = llresult.getBotpose_MT2(); //add MT2 for better accuracy but requires more setup
-
-            double ta = llresult.getTa();
-            if (ta > 0) {
-                cm = 91.5/Math.sqrt(ta); //calibrated with the table thing
-            }
-            tx = llresult.getTx();
-            telemetry.addData("tx", llresult.getTx());
-            telemetry.addData("ty", llresult.getTy());
-            telemetry.addData("ta", llresult.getTa());
-            telemetry.addData("cm", cm);
-            gamepad1.rumbleBlips(2); //Mikko gets rumble
-            //gamepad2.rumbleBlips(2);
-
-
-        }
-        else{
-            telemetry.addData("Limelight is blind", null);
-        }
     }
 }
