@@ -7,6 +7,10 @@ import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+/**
+ * Tested, not ideal. Would be better to simply use the separate axon modes and configure manually.
+ */
+
 public class RTPAxon {
     // Encoder for servo position feedback
     private final AnalogInput servoEncoder;
