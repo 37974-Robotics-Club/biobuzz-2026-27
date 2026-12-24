@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(group = "pedro")
@@ -36,17 +36,15 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(55.0227, 8.1912, 270);
-    private final Pose shootPrepare = poseFactory.of(42.0487, 18.5167, 240);
+    private final Pose shootPrepare = poseFactory.of(38.0487, 22.5167, 240);
     private final Pose parkStart = poseFactory.of(42.0487, 18.5167, 240);
     private final Pose park = poseFactory.of(15.0053, 90.4735, 270);
     private final Pose parkControl1 = poseFactory.of(20.8134, 37.7483, 0);
 
     private Command lowerIntake() {
         return sequential(
-                instant(() -> intake.setState(Intake.IntakeState.IDLE)),
-                instant(() -> intake.setStingerPosition(Config.stingerIntakeDrop)),
-                waitMs(400),
-                instant(() -> intake.setStingerPosition(Config.stingerUpPosition))
+                instant(() -> intake.stop()),
+                instant(() -> intake.dropIntake())
         );
     }
 
@@ -55,20 +53,20 @@ public class R_Up_Shoot_Park extends LinearOpMode {
 
                 //prepare for shot
                 instant(() -> {
-                    pollenShooter.setHoodPosition(0.78);
-                    pollenShooter.setTargetVelocity(2480);
+                    pollenShooter.setHoodPosition(0.7);
+                    pollenShooter.setTargetVelocity(2580);
                 }),
 
                 //wait to spin up
-                waitMs(900),
+                waitMs(1200),
 
                 // feed
                 instant(() -> {
-                    pusher.setPusherPower(0.7);
-                    intake.setManualIntakePower(0.75);
+                    pusher.setPusherPower(0.6);
+                    intake.setManualIntakePower(0.48);
                 }),
 
-                waitMs(5700),
+                waitMs(5500),
 
                 // stop all
                 instant(() -> {
@@ -84,8 +82,8 @@ public class R_Up_Shoot_Park extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                lowerIntake(),
                 follow(follower, shootPrepare()),
+                lowerIntake(),
                 shoot(),
                 follow(follower, park())
         );
@@ -97,8 +95,8 @@ public class R_Up_Shoot_Park extends LinearOpMode {
         intake = robot.intake;
         pollenShooter = robot.pollenShooter;
         pusher = robot.pusher;
-        intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerUpPosition);
+        intake.stop();
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition);
 
         Scheduler.reset();
 

@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(group = "time")
@@ -20,8 +20,8 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
         Shooter pollenShooter = robot.pollenShooter;
         Pusher pusher = robot.pusher;
 
-        intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerUpPosition);
+        intake.stop();
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition);
 
 
 
@@ -31,10 +31,10 @@ public class Hive_Up_Shoot_Park extends LinearOpMode {
             return;
         }
 
-        intake.setState(Intake.IntakeState.IDLE);
-        intake.setStingerPosition(Config.stingerIntakeDrop); // move stinger to bring intake down with it
+        intake.stop();
+        intake.dropIntake(); // move stinger and intakeDrop to bring intake down
         sleep(400);
-        intake.setStingerPosition(Config.stingerUpPosition); //brin gsitnger back up
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition); //brin gsitnger back up
         pollenShooter.setHoodPosition(0.78); // prepare hood
         pollenShooter.setTargetVelocity(2480); //run shooter
         sleep(900); //wait for spin up

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Intake;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -13,24 +14,25 @@ public class IntakeTest extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         Intake intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"),
-                hardwareMap.get(Servo.class, "stinger"));
+                hardwareMap.get(Servo.class, "stinger"),
+                hardwareMap.get(CRServo.class, "intakeDrop"));
 
         waitForStart();
 
         if (isStopRequested()) return;
 
-        intake.setState(Intake.IntakeState.IDLE);
+        intake.stop();
 
         while (opModeIsActive()) {
             if (gamepad1.circle) {
-                intake.setState(Intake.IntakeState.INTAKE);
+                intake.in();
 
             } else if (gamepad1.square) {
-                intake.setState(Intake.IntakeState.OUTTAKE);
+                intake.out();
             } else {
-                intake.setState(Intake.IntakeState.IDLE);
+                intake.stop();
             }
-            telemetry.addData("State", intake.getState());
+
             telemetry.addData("Gamepad 1 square", gamepad1.square);
             telemetry.addData("Gamepad 1 circle", gamepad1.circle);
             telemetry.update();

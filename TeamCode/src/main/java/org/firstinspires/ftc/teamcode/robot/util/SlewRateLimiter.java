@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.robot.controllers;
+package org.firstinspires.ftc.teamcode.robot.util;
 
 public class SlewRateLimiter {
     private final double maxRate;

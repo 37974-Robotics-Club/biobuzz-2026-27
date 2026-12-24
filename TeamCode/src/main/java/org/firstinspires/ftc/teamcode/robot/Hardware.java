@@ -30,7 +30,8 @@ public class Hardware {
     public DcMotorEx pusher;
     public DcMotorEx intake;
     public Servo stinger;
-  
+    public CRServo intakeDrop;
+
     public IMU imu;
     public Limelight3A limelight;
   
@@ -49,6 +50,7 @@ public class Hardware {
         pusher = hardwareMap.get(DcMotorEx.class, "pusher");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         stinger = hardwareMap.get(Servo.class, "stinger");
+        intakeDrop = hardwareMap.get(CRServo.class, "intakeDrop");
 
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -60,6 +62,7 @@ public class Hardware {
         pollenTurret.setDirection(CRServo.Direction.FORWARD);
         pusher.setDirection(DcMotorSimple.Direction.FORWARD);
         intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        intakeDrop.setDirection(CRServo.Direction.FORWARD);
 
 
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -70,10 +73,10 @@ public class Hardware {
         pusher.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        frontLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        frontRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        backLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        backRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        frontLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        frontRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         pollenFlywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         pusher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);

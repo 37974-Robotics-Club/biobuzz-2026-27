@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.opmodes.teleops.tests.Vision;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -14,10 +13,10 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.robot.Robot;
-import org.firstinspires.ftc.teamcode.robot.controllers.MovingAverageFilter;
+import org.firstinspires.ftc.teamcode.robot.util.MovingAverageFilter;
 
 @TeleOp
-public class TeleopLimelight extends LinearOpMode {
+public class TeleopMT extends LinearOpMode {
 
     private Limelight3A limelight;
     private IMU imu;
@@ -38,11 +37,10 @@ public class TeleopLimelight extends LinearOpMode {
         boolean isShooterReady = pollenShooter.isReady();
         boolean autoaim_allowed = true;
         int autoaim_proportional = 30; //higher numbers are less aggressive
-        double derivative = 2.5; //implemintation of derivitave is questionable at best for now
+        double derivative = 2.5; //implementation of derivative is questionable at best for now
 
-        //this should go somewhere else
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.pipelineSwitch(0); // red alliance
+        limelight.pipelineSwitch(2); // megatag
 
         waitForStart();
 
@@ -83,20 +81,13 @@ public class TeleopLimelight extends LinearOpMode {
 
             //INTAKE
             if (gamepad1.right_trigger > 0.25 || gamepad2.right_trigger > 0.25) {
-                intake.setState(Intake.IntakeState.INTAKE);
+                intake.in();
             } else if (gamepad1.left_trigger > 0.25 || gamepad2.left_trigger > 0.25) {
-                intake.setState(Intake.IntakeState.OUTTAKE);
+                intake.out();
             } else {
-                intake.setState(Intake.IntakeState.IDLE);
+                intake.stop();
             }
 
-            //SHOOTER
-            if (gamepad2.cross) {
-                pollenShooter.setTargetVelocity(2500);
-            } else {
-                pollenShooter.setTargetVelocity(0);
-            }
-            boolean PSisReady = pollenShooter.isReady();
 
             //PUSHER
             if (gamepad2.right_bumper) {
@@ -138,6 +129,14 @@ public class TeleopLimelight extends LinearOpMode {
                 telemetry.addData("Limelight is blind", null);
             }
 
+            //SHOOTER
+            double targetVelocity = 2400 + 15 * Math.max(0, cm - 160);
+            if (gamepad2.cross) {
+                pollenShooter.setTargetVelocity(targetVelocity);
+            } else {
+                pollenShooter.setTargetVelocity(0);
+            }
+            boolean PSisReady = pollenShooter.isReady();
 
             //TURRET
             if (gamepad2.dpad_up){
@@ -186,7 +185,6 @@ public class TeleopLimelight extends LinearOpMode {
             }
             wasShooterReady = isShooterReady;
 
-            intake.update();
 
             telemetry.addData("Heading", robot.hardware.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
             telemetry.addData("Drive, Strafe", "P1 left stick");

@@ -8,11 +8,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @TeleOp
-public class TeleOperation extends LinearOpMode {
+public class TeleOperation_dontuse extends LinearOpMode {
 
     boolean stingerActive = false;
     private TelemetryManager panelsTelemetry;
@@ -90,9 +90,10 @@ public class TeleOperation extends LinearOpMode {
                 stingerActive = !stingerActive;
             }
             if (stingerActive) {
-                intake.setStingerPosition(Config.stingerDownPosition);
+                intake.setStingerPosition(GlobalConstants.stingerDownPosition);
             } else {
-                intake.setStingerPosition(Config.stingerUpPosition);
+                intake.setStingerPosition(GlobalConstants.stingerUpPosition);
+                // intake.setIntakeDropPosition(Config.INTAKE_UP_RETURN);
             }
 
             //SHOOTER
@@ -132,9 +133,6 @@ public class TeleOperation extends LinearOpMode {
                 gamepad2.rumbleBlips(2);
             }
             wasShooterReady = isShooterReady;
-
-
-            intake.update();
 
             panelsTelemetry.addData("Hood Position", pollenShooter.getHoodPosition());
             panelsTelemetry.addData("Vel", pollenShooter.getCurrentVelocity());

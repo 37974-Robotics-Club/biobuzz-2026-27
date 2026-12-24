@@ -34,11 +34,11 @@ public class Pusher {
                 break;
 
             case FEEDING:
-                pusherMotor.setPower(0.9);
+                pusherMotor.setPower(0.7);
                 break;
 
             case REVERSE:
-                pusherMotor.setPower(-1);
+                pusherMotor.setPower(-0.7);
                 break;
         }
     }
