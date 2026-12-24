@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 
 @TeleOp(group = "tests")
 public class StingerTest extends LinearOpMode {
@@ -18,7 +18,7 @@ public class StingerTest extends LinearOpMode {
                 hardwareMap.get(Servo.class, "stinger"),
                 hardwareMap.get(CRServo.class, "intakeDrop"));
 
-        intake.setStingerPosition(Config.stingerUpPosition);
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition);
 
         waitForStart();
 
@@ -27,7 +27,7 @@ public class StingerTest extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            intake.setStingerPosition(Config.stingerDownPosition);
+            intake.setStingerPosition(GlobalConstants.stingerDownPosition);
 
 
         }

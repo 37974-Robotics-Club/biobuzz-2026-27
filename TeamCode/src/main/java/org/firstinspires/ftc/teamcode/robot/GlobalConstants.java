@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.robot;
 
-public class Config {
+public class GlobalConstants {
 
     /**
      * contains all (most) constants used

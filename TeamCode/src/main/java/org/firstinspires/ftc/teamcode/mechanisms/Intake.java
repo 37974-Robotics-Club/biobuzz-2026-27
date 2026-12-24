@@ -2,11 +2,10 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 
 //state machines are life... but not always
 public class Intake {
@@ -27,7 +26,7 @@ public class Intake {
         this.stinger = stinger;
         this.intakeDrop = intakeDrop;
         this.intakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        stinger.setPosition(Config.stingerUpPosition);
+        stinger.setPosition(GlobalConstants.stingerUpPosition);
         intakeDrop.setPower(0);
     }
 
@@ -59,7 +58,7 @@ public class Intake {
     }
 
     public void dropIntake() {
-        dropIntake(Config.INTAKE_DROP_POWER, Config.INTAKE_DROP_TIME_MS);
+        dropIntake(GlobalConstants.INTAKE_DROP_POWER, GlobalConstants.INTAKE_DROP_TIME_MS);
     }
 
     public void dropIntake(double power, double durationMs) {
@@ -73,7 +72,7 @@ public class Intake {
     }
 
     public void raiseIntake() {
-        raiseIntake(Config.INTAKE_DROP_POWER, Config.INTAKE_DROP_TIME_MS);
+        raiseIntake(GlobalConstants.INTAKE_DROP_POWER, GlobalConstants.INTAKE_DROP_TIME_MS);
     }
 
     public void raiseIntake(double power, double durationMs) {

@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 
 public class Shooter {
     private DcMotorEx flywheel;
@@ -179,7 +179,7 @@ public class Shooter {
         if (flywheel == null) {
             return 0.0;
         }
-        return Math.abs(getCurrentVelocity()) * 60 / Config.FLYWHEEL_TPR;
+        return Math.abs(getCurrentVelocity()) * 60 / GlobalConstants.FLYWHEEL_TPR;
     }
 
 

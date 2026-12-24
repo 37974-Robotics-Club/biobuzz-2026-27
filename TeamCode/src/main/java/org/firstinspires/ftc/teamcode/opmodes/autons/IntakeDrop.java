@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(name = "RUN IF NO OTHER AUTO")
@@ -17,7 +17,7 @@ public class IntakeDrop extends LinearOpMode {
         Intake intake = robot.intake;
 
         intake.stop();
-        intake.setStingerPosition(Config.stingerUpPosition);
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition);
 
         waitForStart();
 

@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 
 public class Drivetrain {
 
@@ -24,7 +24,7 @@ public class Drivetrain {
 
     public void robotCentricDrive(double strafe, double drive, double turn) {
 
-        double compensatedStrafe = strafe * Config.STRAFE_COMPENSATION;
+        double compensatedStrafe = strafe * GlobalConstants.STRAFE_COMPENSATION;
 
         double denominator = Math.max(Math.abs(drive) + Math.abs(compensatedStrafe) + Math.abs(turn), 1.0);
         double speedLimit = 1.0;

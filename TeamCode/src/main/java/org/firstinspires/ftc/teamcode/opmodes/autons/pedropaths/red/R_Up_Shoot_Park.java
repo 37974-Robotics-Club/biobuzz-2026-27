@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Pusher;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(group = "pedro")
@@ -96,7 +96,7 @@ public class R_Up_Shoot_Park extends LinearOpMode {
         pollenShooter = robot.pollenShooter;
         pusher = robot.pusher;
         intake.stop();
-        intake.setStingerPosition(Config.stingerUpPosition);
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition);
 
         Scheduler.reset();
 

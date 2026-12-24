@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.robot.Config;
+import org.firstinspires.ftc.teamcode.robot.GlobalConstants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(group = "time")
@@ -17,7 +17,7 @@ public class Hive_Down_Park extends LinearOpMode {
         Intake intake = robot.intake;
 
         intake.stop();
-        intake.setStingerPosition(Config.stingerUpPosition);
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition);
 
         waitForStart();
 
@@ -27,7 +27,7 @@ public class Hive_Down_Park extends LinearOpMode {
         intake.stop();
         intake.dropIntake();
         sleep(400);
-        intake.setStingerPosition(Config.stingerUpPosition);
+        intake.setStingerPosition(GlobalConstants.stingerUpPosition);
         robot.drivetrain.robotCentricDrive(0, 0.5, 0);
         sleep(600);
         robot.drivetrain.robotCentricDrive(0, 0, 0);
