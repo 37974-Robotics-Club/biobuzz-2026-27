@@ -16,6 +16,7 @@ public class Robot {
     public final Hardware hardware;
     public final Drivetrain drivetrain;
     public final Shooter pollenShooter;
+    public final Shooter nectarShooter;
     public final Pusher pusher;
     public final Intake intake;
     public final Limelight limelight;
@@ -40,8 +41,13 @@ public class Robot {
         pollenShooter = new Shooter(
                 hardware.pollenFlywheel,
                 hardware.pollenHood,
-                hardware.pollenTurret,
-                hardware.pollenTurretFeedback
+                hardware.pollenTurret
+        );
+
+        nectarShooter = new Shooter(
+                hardware.nectarFlywheel,
+                hardware.nectarHood,
+                hardware.nectarTurret
         );
 
         limelight = new Limelight(hardware.limelight);
