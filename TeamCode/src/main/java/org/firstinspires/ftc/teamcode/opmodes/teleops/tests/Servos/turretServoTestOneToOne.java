@@ -19,7 +19,9 @@ public class turretServoTestOneToOne extends LinearOpMode {
         while (opModeIsActive()) {
 
             if (gamepad1.circle) {
-                pollenTurret.setPosition(0.63);
+                pollenTurret.setPosition(1);
+            } else if (gamepad1.cross){
+                pollenTurret.setPosition(0);
             } else {
                 pollenTurret.setPosition(0.5);
             }
